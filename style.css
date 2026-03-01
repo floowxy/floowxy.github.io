@@ -579,3 +579,25 @@ footer {
         /* Simple mobile hide for now, or stack */
     }
 }
+
+/* ---- Utilidades Textuales (Mantenimiento del HTML) ---- */
+.text-accent-gold {
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    font-weight: 600;
+}
+
+.text-accent-primary,
+.highlight-formal {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--shadow-glow);
+    font-weight: 600;
+}
+
+.text-gradient {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
