@@ -1,43 +1,26 @@
-# 🌐 flowxy.github.io
+# floowxy.github.io
 
-> **Portafolio Personal de Diego Alejandro Sotelo Atuncar (flowxy)**
-> *Estudiante de Ciencias de la Computación | UNMSM*
+Portafolio personal de **Diego Alejandro Sotelo Atuncar (`flowxy`)**, estudiante de Ciencias de la Computación en la Universidad Nacional Mayor de San Marcos (UNMSM).
 
-Este repositorio contiene el código fuente de mi sitio web personal, diseñado con una estética **Cyberpunk/Quantum** y enfocado en mostrar mis proyectos en desarrollo de software, análisis numérico e infraestructura.
+- **Sitio público:** [https://floowxy.github.io/](https://floowxy.github.io/)
+- **GitHub:** [https://github.com/floowxy](https://github.com/floowxy)
+- **LinkedIn:** [Diego Alejandro Sotelo Atuncar](https://www.linkedin.com/in/diego-alejandro-sotelo-atuncar-aa9a35312/)
+- **Correo:** `diego.sotelo@unmsm.edu.pe`
 
-🔗 **Ver Online:** [floowxy.github.io](https://floowxy.github.io)
+## Estructura del proyecto
 
-## 🎨 Diseño y Tecnologías
+Sitio estático compatible directamente con GitHub Pages (sin backend ni proceso de compilación):
 
-El sitio ha sido construido desde cero (sin frameworks pesados) para garantizar máximo rendimiento y control total sobre el diseño.
+- `index.html`: estructura semántica, metadatos SEO/Open Graph y contenido del portafolio.
+- `style.css`: diseño oscuro minimalista con acento ámbar (`#f59e0b`), responsive y accesible.
+- `script.js`: navegación móvil accesible, indicador de sección activa, copia de correo y consulta en vivo a la API pública de GitHub.
+- `favicon.svg`: ícono vectorial `fx`.
+- `assets/`: capturas reales de proyectos con interfaz web publicada (`flowxy-translator`, `simulador-rendimiento-cpu-gpu`) y versión WebP optimizada del retrato de perfil (`profile.png` se mantiene como respaldo y Open Graph).
 
-* **HTML5 Semántico:** Estructura limpia y accesible.
-* **CSS3 Premium:**
-  * Variables CSS para un sistema de diseño coherente.
-  * **Glassmorphism:** Efectos de vidrio esmerilado en tarjetas y navegación.
-  * **Animaciones:** Efectos de "glow", partículas y transiciones suaves.
-  * **Tipografía:** Fuente 'Outfit' para un look moderno y tecnológico.
-* **JavaScript:** Lógica ligera para efectos visuales (como el título con efecto de escritura).
+## Vista local
 
-## 🚀 Instalación Local
+```bash
+python3 -m http.server 8000
+```
 
-Si deseas ver el código o probarlo en tu máquina:
-
-1. **Clonar el repositorio:**
-
-    ```bash
-    git clone https://github.com/floowxy/floowxy.github.io.git
-    cd floowxy.github.io
-    ```
-
-2. **Ejecutar:**
-    Simplemente abre el archivo `index.html` en tu navegador web favorito.
-
-## 📬 Contacto
-
-* 📧 [diego.sotelo@unmsm.edu.pe](mailto:diego.sotelo@unmsm.edu.pe)
-* 💼 [LinkedIn](https://www.linkedin.com/in/diego-alejandro-sotelo-atuncar-aa9a35312/)
-* 🐙 [GitHub](https://github.com/floowxy)
-
----
-© 2024 flowxy. Todos los derechos reservados.
+Luego abrir `http://localhost:8000`.

@@ -2,183 +2,952 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>flowxy | Dev & CS Student</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diego Sotelo (flowxy) — Portafolio | Ciencias de la Computación</title>
+  <meta name="description"
+    content="Portafolio de Diego Alejandro Sotelo Atuncar (flowxy), estudiante de Ciencias de la Computación en la UNMSM enfocado en desarrollo de software, backend, sistemas e infraestructura Linux.">
+  <meta name="author" content="Diego Alejandro Sotelo Atuncar">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://floowxy.github.io/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="flowxy — Portafolio">
+  <meta property="og:title" content="Diego Sotelo (flowxy) — Ciencias de la Computación | Software, Backend y Sistemas">
+  <meta property="og:description"
+    content="Estudiante de Ciencias de la Computación en la UNMSM. Proyectos en backend, APIs, compiladores, estructuras de datos, Linux y experiencia colaborativa.">
+  <meta property="og:url" content="https://floowxy.github.io/">
+  <meta property="og:image" content="https://floowxy.github.io/profile.png">
+  <meta property="og:image:alt" content="Retrato profesional de Diego Alejandro Sotelo Atuncar">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diego Sotelo (flowxy) — Ciencias de la Computación">
+  <meta name="twitter:description"
+    content="Portafolio de proyectos en software, backend, sistemas operativos e infraestructura Linux.">
+  <meta name="twitter:image" content="https://floowxy.github.io/profile.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Diego Alejandro Sotelo Atuncar",
+      "alternateName": "flowxy",
+      "url": "https://floowxy.github.io/",
+      "image": "https://floowxy.github.io/profile.png",
+      "email": "mailto:diego.sotelo@unmsm.edu.pe",
+      "jobTitle": "Estudiante de Ciencias de la Computación",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universidad Nacional Mayor de San Marcos"
+      },
+      "sameAs": [
+        "https://github.com/floowxy",
+        "https://www.linkedin.com/in/diego-alejandro-sotelo-atuncar-aa9a35312/"
+      ]
+    }
+  </script>
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="container">
-            <a href="#" class="logo">flowxy<span>.dev</span></a>
-            <nav>
-                <ul>
-                    <li><a href="#about">Acerca de</a></li>
-                    <li><a href="#projects">Proyectos</a></li>
-                    <li><a href="#skills">Habilidades</a></li>
-                    <li><a href="#contact">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
-    <section id="hero" class="hero-section">
-        <div class="container">
-            <div class="hero-content">
-                <p class="greeting">¡Hola, soy</p>
-                <h1 class="typing-effect">flowxy.</h1>
-                <h2>Estudiante de <strong>Ciencias de la Computación</strong> en <a href="https://www.unmsm.edu.pe/"
-                        target="_blank">UNMSM</a>.</h2>
-                <p class="tagline">Me gusta entender cómo funcionan las cosas… y luego hacer mis propias versiones.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn primary-btn">Ver Proyectos <i class="fas fa-arrow-right"></i></a>
-                    <a href="URL_TU_LINKEDIN" target="_blank" class="btn secondary-btn">LinkedIn <i
-                            class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="profile.png" alt="Flowxy - Developer">
-            </div>
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="flowxy — Inicio">
+        <span class="brand-mark" aria-hidden="true">fx</span>
+        <span class="brand-name">flowxy</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menú</span>
+        </button>
+
+        <ul id="nav-menu" class="nav-list">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#areas">Áreas</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#liderazgo">Liderazgo</a></li>
+          <li><a href="#conocimientos">Conocimientos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta">
+            <span class="badge-handle">flowxy</span>
+            <span class="meta-separator" aria-hidden="true">·</span>
+            <span class="badge-status">Disponible para prácticas preprofesionales</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-name">Diego Alejandro Sotelo Atuncar</h1>
+
+          <p class="hero-title">
+            Estudiante de Ciencias de la Computación | Software, Backend y Sistemas
+          </p>
+
+          <p class="hero-description">
+            Estudiante de Ciencias de la Computación en la Universidad Nacional Mayor de San Marcos,
+            con sexto ciclo concluido y próximo a iniciar el séptimo. Interesado en desarrollo de
+            software, backend, infraestructura tecnológica y fundamentos de computación.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-primary">
+              <span>Ver proyectos</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="https://github.com/floowxy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/diego-alejandro-sotelo-atuncar-aa9a35312/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h4v12H3V9Zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.14V21h-4v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
         </div>
+
+        <div class="hero-media">
+          <div class="avatar-frame">
+            <picture>
+              <source srcset="assets/profile.webp" type="image/webp">
+              <img
+                src="profile.png"
+                alt="Retrato de Diego Alejandro Sotelo Atuncar"
+                width="240"
+                height="280"
+                fetchpriority="high"
+                decoding="async"
+              >
+            </picture>
+          </div>
+          <p class="hero-location">UNMSM · Lima, Perú</p>
+        </div>
+      </div>
     </section>
 
-    <section id="about" class="about-section section-padding">
-        <div class="container">
-            <h2 class="section-title">Acerca de Mí</h2>
-            <div class="about-content">
-                <p>Soy <strong>Diego Alejandro Sotelo Atuncar (flowxy)</strong>, estudiante de <strong>Ciencias de la Computación</strong> en la Universidad Nacional Mayor de San Marcos (UNMSM), actualmente cursando el cuarto ciclo desde mi ingreso en 2024-1. 
-                    Me interesan especialmente el desarrollo de software, el análisis numérico y la administración de sistemas Linux, con enfoque en comprender cómo se integran las distintas capas de un sistema real.</p>
+    <!-- 01. Sobre mí -->
+    <section id="sobre-mi" class="section" aria-labelledby="sobre-mi-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">01.</span>
+          <h2 id="sobre-mi-heading">Sobre mí</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
 
-                <p>En el curso de <span class="text-accent-gold">Estructuras de Datos</span> fortalecí mi interés por la organización eficiente de la información y el diseño de soluciones reutilizables.
-                    Aprendí a valorar la importancia de la complejidad algorítmica, la abstracción y las estructuras genéricas para construir software más claro, mantenible y escalable. 
-                    Esta experiencia me permitió desarrollar una visión más profunda sobre búsqueda, acceso a datos, uso de memoria y rendimiento.</p>
+        <div class="about-grid">
+          <div class="about-narrative">
+            <p>
+              Soy Diego, estudiante de Ciencias de la Computación en la <strong>UNMSM</strong>. Me
+              interesa entender cómo funcionan los sistemas por dentro: desde el diseño de
+              estructuras de datos, algoritmos y analizadores sintácticos hasta el comportamiento
+              del sistema operativo y el despliegue de servicios sobre Linux.
+            </p>
+            <p>
+              Complemento mi formación universitaria construyendo herramientas prácticas y
+              participando en proyectos colaborativos. Cuando enfrento un problema técnico, prefiero
+              investigar sus fundamentos, probar distintas alternativas y validar el resultado con
+              casos concretos antes de darlo por resuelto.
+            </p>
+            <p>
+              Actualmente busco <strong>prácticas preprofesionales</strong> en desarrollo de
+              software, backend o infraestructura tecnológica, donde pueda aportar con base técnica
+              sólida, asumir responsabilidades reales y seguir aprendiendo junto a un equipo de
+              ingeniería.
+            </p>
+          </div>
 
-                <p>En el curso de <span class="text-accent-primary">Análisis Numérico</span> desarrollé un fuerte interés por los modelos dinámicos, en particular por el sistema Presa–Depredador (Lotka–Volterra). A partir de ello construí una aplicación de simulación en la que implementé desde cero el método de <strong>Runge–Kutta de cuarto orden (RK4)</strong>. El proyecto integró herramientas como <strong>NumPy</strong>, <strong>SciPy</strong>, <strong>FastAPI</strong>, <strong>Dash</strong>, <strong>Plotly</strong> y <strong>Manim</strong>, y fue desplegado como una aplicación web interactiva en <a href="https://proyectovolterra.flowxy.org" target="_blank">proyectovolterra.flowxy.org</a>.</p>
+          <aside class="about-aside" aria-label="Resumen de perfil">
+            <div class="aside-card">
+              <h3 class="aside-title">Perfil académico</h3>
+              <dl class="profile-facts">
+                <div>
+                  <dt>Universidad</dt>
+                  <dd>UNMSM — FISI</dd>
+                </div>
+                <div>
+                  <dt>Carrera</dt>
+                  <dd>Ciencias de la Computación</dd>
+                </div>
+                <div>
+                  <dt>Avance</dt>
+                  <dd>6.º ciclo concluido (próximo 7.º)</dd>
+                </div>
+                <div>
+                  <dt>Objetivo</dt>
+                  <dd>Prácticas preprofesionales</dd>
+                </div>
+              </dl>
 
-                <p>Mi formación en <strong>Bases de Datos</strong> comenzó con el modelo relacional y SQL, pero la práctica en proyectos reales, especialmente alrededor del ecosistema de Overleaf, amplió mi perspectiva hacia tecnologías <strong>NoSQL</strong> como <strong>MongoDB</strong>. Esto me permitió comprender mejor las diferencias entre modelos relacionales y orientados a documentos, así como el papel de la persistencia, los índices y el diseño de datos en sistemas modernos.</p>
-
-                <p>En el área de <strong>infraestructura y DevOps</strong>, implementé y mantengo <a href="https://flowxy.org" target="_blank">flowxy.org</a>, donde despliego una instancia autoalojada de <strong>Overleaf Community Edition</strong> para uso colaborativo. Este proyecto me permitió trabajar con <strong>Docker</strong>, <strong>MongoDB</strong>, <strong>Redis</strong>, <strong>Cloudflare Tunnel</strong> y administración de servicios en Linux mediante <strong>systemd</strong>. A partir de esta experiencia entendí mejor el despliegue, la integración entre servicios, el diagnóstico de errores y el mantenimiento de aplicaciones reales. Actualmente mantengo una versión personalizada llamada <strong>FISI-TeX Toolkit</strong>.</p>
-
-                
-                <p>Mis principales áreas de interés son el <strong>backend</strong>, la <strong>ciberseguridad orientada a sistemas Linux</strong>, la <strong>arquitectura de software</strong> y la <strong>infraestructura en la nube</strong>. 
-                   Busco seguir formándome en proyectos que combinen fundamentos de computación, diseño de sistemas, matemáticas y construcción de soluciones reales.</p>
-
+              <div class="personal-notes">
+                <h3 class="aside-title">Fuera del código</h3>
+                <p>
+                  En mi tiempo libre suelo ajustar mi entorno de <strong>Linux</strong>, jugar
+                  videojuegos y leer manga.
                 </p>
+              </div>
             </div>
+          </aside>
         </div>
-        </div>
+      </div>
     </section>
 
-    <section id="projects" class="projects-section section-padding">
-        <div class="container">
-            <h2 class="section-title">Mis Proyectos</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <h3>🦊 Sistema de Simulación Lotka-Volterra</h3>
-                    <p class="tech-stack">
-                        <span>Python</span><span>NumPy</span><span>SciPy</span><span>Dash</span><span>FastAPI</span><span>Manim</span><span>Plotly</span>
-                    </p>
-                    <p>Sistema avanzado de simulación del modelo depredador-presa con interfaz web interactiva, tema
-                        cyberpunk quantum, y generación de videos animados profesionales. Implementa método numérico RK4
-                        y visualizaciones científicas de alta calidad.</p>
-                    <div class="project-links">
-                        <a href="https://proyectovolterra.flowxy.org" target="_blank" class="btn project-btn">Ver Demo
-                            <i class="fas fa-external-link-alt"></i></a>
-                        <a href="https://github.com/floowxy/Project-Numerical-Analysis-Lotka-Volterra" target="_blank"
-                            class="btn project-btn">GitHub <i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <h3>📚 Servidor Overleaf Personal</h3>
-                    <p class="tech-stack">
-                        <span>Docker</span><span>MongoDB</span><span>Redis</span><span>Cloudflare</span><span>LaTeX</span><span>Linux</span>
-                    </p>
-                    <p>Implementación de Overleaf Community Edition para uso académico. Plataforma colaborativa de LaTeX
-                        autoalojada con acceso seguro mediante Cloudflare Tunnel. Usado para trabajos académicos, papers
-                        científicos y proyectos colaborativos.</p>
-                    <div class="project-links">
-                        <a href="https://flowxy.org" target="_blank" class="btn project-btn">Ver Demo <i
-                                class="fas fa-external-link-alt"></i></a>
-                        <a href="https://github.com/floowxy/Overleaf-FISI-Toolkit" target="_blank"
-                            class="btn project-btn">GitHub <i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </div>
+    <!-- 02. Áreas de interés -->
+    <section id="areas" class="section" aria-labelledby="areas-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">02.</span>
+          <h2 id="areas-heading">Áreas de interés</h2>
+          <div class="section-rule" aria-hidden="true"></div>
         </div>
+
+        <div class="areas-grid">
+          <article class="area-card">
+            <h3>Desarrollo de software y backend</h3>
+            <p>
+              Construcción de lógica de negocio clara, servicios mantenibles y aplicaciones
+              estructuradas con buenas prácticas.
+            </p>
+          </article>
+
+          <article class="area-card">
+            <h3>APIs e integración de sistemas</h3>
+            <p>
+              Diseño de interfaces REST, comunicación entre servicios heterogéneos y automatización
+              de flujos de datos.
+            </p>
+          </article>
+
+          <article class="area-card">
+            <h3>Sistemas operativos e infraestructura Linux</h3>
+            <p>
+              Comprensión interna del sistema operativo, contenedores con Docker, servicios en Linux
+              y despliegues reproducibles.
+            </p>
+          </article>
+
+          <article class="area-card">
+            <h3>Algoritmos y estructuras de datos</h3>
+            <p>
+              Análisis de complejidad, búsqueda de patrones y selección adecuada de estructuras para
+              resolver problemas computacionales.
+            </p>
+          </article>
+
+          <article class="area-card">
+            <h3>Inteligencia artificial aplicada</h3>
+            <p>
+              Integración práctica de modelos de transcripción y traducción en aplicaciones
+              funcionales orientadas a usuarios reales.
+            </p>
+          </article>
+
+          <article class="area-card area-card-future">
+            <div class="area-card-top">
+              <h3>Ciberseguridad</h3>
+              <span class="pill-muted">Aprendizaje futuro</span>
+            </div>
+            <p>
+              Línea de formación a mediano plazo enfocada en sistemas Linux y redes, aún en etapa
+              exploratoria y no como especialidad dominada.
+            </p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="skills" class="skills-section section-padding">
-        <div class="container">
-            <h2 class="section-title">Habilidades y Tecnologías</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Lenguajes</h3>
-                    <ul>
-                        <li><i class="fas fa-code"></i> C/C++</li>
-                        <li><i class="fas fa-file-code"></i> LATEX</li>
-                        <li><i class="fab fa-python"></i> Python</li>
-                        <li><i class="fab fa-js"></i> JavaScript</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Frameworks & Librerías</h3>
-                    <ul>
-                        <li><i class="fas fa-chart-line"></i> NumPy / SciPy</li>
-                        <li><i class="fas fa-server"></i> FastAPI / Flask</li>
-                        <li><i class="fas fa-chart-area"></i> Dash / Plotly</li>
-                        <li><i class="fas fa-video"></i> Manim</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Herramientas & DevOps</h3>
-                    <ul>
-                        <li><i class="fab fa-git-alt"></i> Git / GitHub</li>
-                        <li><i class="fab fa-linux"></i> Linux (Arch)</li>
-                        <li><i class="fab fa-docker"></i> Docker</li>
-                        <li><i class="fas fa-cloud"></i> Cloudflare</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Conceptos & Áreas</h3>
-                    <ul>
-                        <li><i class="fas fa-layer-group"></i> Estructuras Abstractas</li>
-                        <li><i class="fas fa-bolt"></i> Eficiencia Algorítmica (Big O)</li>
-                        <li><i class="fas fa-project-diagram"></i> Diseño de Sistemas Genéricos</li>
-                        <li><i class="fas fa-calculator"></i> Análisis Numérico Avanzado</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- 03. Proyectos destacados -->
+    <section id="proyectos" class="section" aria-labelledby="proyectos-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">03.</span>
+          <h2 id="proyectos-heading">Proyectos destacados</h2>
+          <div class="section-rule" aria-hidden="true"></div>
         </div>
+
+        <!-- Featured projects with live captures -->
+        <div class="featured-projects">
+          <article class="project-card project-featured">
+            <a
+              href="https://floowxy.github.io/flowxy-translator/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-thumb"
+              aria-label="Abrir documentación de Flowxy-Translator"
+            >
+              <img
+                src="assets/flowxy-translator-preview.webp"
+                alt="Captura real de la documentación técnica de Flowxy-Translator"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">IA Aplicada · API y Web</span>
+              </div>
+              <h3>Flowxy-Translator</h3>
+              <p>
+                Aplicación de transcripción, traducción y generación de subtítulos para contenido
+                audiovisual. Mis aportes incluyen trabajo en la API, configuración de la interfaz y
+                perfiles para diferentes equipos.
+              </p>
+
+              <ul class="tag-list" aria-label="Tecnologías de Flowxy-Translator">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>React</li>
+                <li>Whisper</li>
+                <li>NLLB</li>
+                <li>FFmpeg</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/flowxy-translator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                  aria-label="Repositorio de Flowxy-Translator en GitHub"
+                >
+                  <span>Repositorio</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+                <a
+                  href="https://floowxy.github.io/flowxy-translator/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn link-btn-accent"
+                  aria-label="Documentación de Flowxy-Translator"
+                >
+                  <span>Documentación</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-featured">
+            <a
+              href="https://floowxy.github.io/simulador-rendimiento-cpu-gpu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-thumb"
+              aria-label="Abrir demo interactiva del Simulador CPU-GPU"
+            >
+              <img
+                src="assets/simulador-cpu-gpu-preview.webp"
+                alt="Captura real de la interfaz web del Simulador CPU-GPU con pipeline de fotogramas y métricas"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Simulación · Eventos discretos</span>
+              </div>
+              <h3>Simulador CPU–GPU</h3>
+              <p>
+                Simulador académico por eventos discretos del procesamiento de fotogramas,
+                incluyendo colas, FPS, latencia y utilización de recursos. Cuenta con
+                implementaciones en Python y JavaScript y seis pruebas verificadas.
+              </p>
+              <p class="project-note">
+                Simulación didáctica de modelado académico; no es una herramienta de benchmark de
+                hardware real.
+              </p>
+
+              <ul class="tag-list" aria-label="Tecnologías de Simulador CPU-GPU">
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>Eventos discretos</li>
+                <li>6 pruebas verificadas</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/simulador-rendimiento-cpu-gpu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                  aria-label="Repositorio de Simulador CPU-GPU en GitHub"
+                >
+                  <span>Repositorio</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+                <a
+                  href="https://floowxy.github.io/simulador-rendimiento-cpu-gpu/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn link-btn-accent"
+                  aria-label="Demo interactiva de Simulador CPU-GPU"
+                >
+                  <span>Demo</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Additional projects ordered by professional relevance -->
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Compiladores · Colaborativo</span>
+              </div>
+              <h3>FlowxyRust — Lenguajes y Compiladores</h3>
+              <p>
+                Proyecto académico colaborativo de un analizador léxico y sintáctico LL(1)
+                implementado en C++17, con tabla de símbolos, trazas de análisis y casos de prueba.
+              </p>
+
+              <ul class="tag-list" aria-label="Tecnologías de FlowxyRust">
+                <li>C++17</li>
+                <li>LL(1)</li>
+                <li>Tabla de símbolos</li>
+                <li>Pruebas</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/LenguajesCompiladores"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                  aria-label="Repositorio de FlowxyRust Lenguajes y Compiladores en GitHub"
+                >
+                  <span>Repositorio</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Algoritmos · Académico</span>
+              </div>
+              <h3>Advanced Data Structures</h3>
+              <p>
+                Implementaciones académicas de búsqueda de patrones KMP, fuerza bruta, tablas hash,
+                árboles y arreglos de sufijos, además de experimentación con HyperLogLog.
+              </p>
+
+              <ul class="tag-list" aria-label="Tecnologías de Advanced Data Structures">
+                <li>Rust</li>
+                <li>C++</li>
+                <li>KMP</li>
+                <li>HyperLogLog</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/advanced-data-structures"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                  aria-label="Repositorio de Advanced Data Structures en GitHub"
+                >
+                  <span>Repositorio</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Infraestructura · Despliegue</span>
+              </div>
+              <h3>Overleaf FISI Toolkit</h3>
+              <p>
+                Adaptación y configuración de Overleaf Community Edition para su despliegue mediante
+                Docker sobre Linux y acceso remoto con Cloudflare Tunnel. Enfoque en empaquetado,
+                operación y despliegue de la edición comunitaria existente.
+              </p>
+
+              <ul class="tag-list" aria-label="Tecnologías de Overleaf FISI Toolkit">
+                <li>Docker</li>
+                <li>Linux</li>
+                <li>Cloudflare Tunnel</li>
+                <li>Bash</li>
+                <li>MongoDB</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/Overleaf-FISI-Toolkit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                  aria-label="Repositorio de Overleaf FISI Toolkit en GitHub"
+                >
+                  <span>Repositorio</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Análisis Numérico · Colaborativo</span>
+              </div>
+              <h3>Lotka-Volterra</h3>
+              <p>
+                Proyecto académico colaborativo de simulación numérica del modelo depredador-presa
+                mediante Runge-Kutta de cuarto orden (RK4). Mis aportes incluyen la aplicación
+                interactiva, interfaz, instalación y documentación.
+              </p>
+
+              <ul class="tag-list" aria-label="Tecnologías de Lotka-Volterra">
+                <li>Python</li>
+                <li>RK4</li>
+                <li>FastAPI</li>
+                <li>Dash / Plotly</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/Project-Numerical-Analysis-Lotka-Volterra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                  aria-label="Repositorio de Lotka-Volterra en GitHub"
+                >
+                  <span>Repositorio</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card-wide">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Sistemas Operativos · Contribución en C</span>
+              </div>
+              <h3>xv6-riscv — Instrumentación de caché de bloques y log</h3>
+              <p>
+                Contribución puntual en C sobre el sistema operativo educativo xv6 (RISC-V):
+                instrumentación de la caché de bloques (<code>kernel/bio.c</code>) y trazado del
+                registro de transacciones (<code>kernel/log.c</code>), junto con llamada al sistema
+                y utilidad de lectura en espacio de usuario.
+              </p>
+
+              <ul class="tag-list" aria-label="Tecnologías de xv6-riscv">
+                <li>C</li>
+                <li>RISC-V</li>
+                <li>xv6</li>
+                <li>Kernel / Syscalls</li>
+              </ul>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/xv6-riscv/commit/b1305908fe00c01e35429137ff633ebed69058b2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                  aria-label="Ver commit de instrumentación en xv6-riscv en GitHub"
+                >
+                  <span>Ver commit</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" class="contact-section section-padding">
-        <div class="container">
-            <h2 class="section-title">Conecta Conmigo</h2>
-            <p>Estoy abierto a discutir nuevas oportunidades, proyectos o simplemente para conversar sobre tecnología.
-                ¡No dudes en contactarme!</p>
-            <div class="contact-links">
-                <a href="mailto:diego.sotelo@unmsm.edu.pe" class="btn contact-btn"><i class="fas fa-envelope"></i>
-                    diego.sotelo@unmsm.edu.pe</a>
-                <a href="mailto:alejsot1234@gmail.com" class="btn contact-btn"><i class="fas fa-envelope"></i>
-                    alejsot1234@gmail.com</a>
-                <a href="https://www.linkedin.com/in/diego-alejandro-sotelo-atuncar-aa9a35312/" target="_blank"
-                    class="btn contact-btn"><i class="fab fa-linkedin"></i>
-                    LinkedIn</a>
-                <a href="https://github.com/floowxy" target="_blank" class="btn contact-btn"><i
-                        class="fab fa-github"></i> GitHub</a>
-            </div>
+    <!-- 04. Experiencia colaborativa -->
+    <section id="experiencia" class="section" aria-labelledby="experiencia-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">04.</span>
+          <h2 id="experiencia-heading">Experiencia colaborativa</h2>
+          <div class="section-rule" aria-hidden="true"></div>
         </div>
+
+        <div class="experience-list">
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3>RAMAR Software Studio</h3>
+                <p class="exp-subtitle">Colaboración en proyectos de desarrollo de software</p>
+              </div>
+              <span class="exp-period">2025 – Presente</span>
+            </div>
+
+            <ul class="exp-bullets">
+              <li>
+                <strong>RAMar Attendance:</strong> contribución a servicios de autenticación y
+                gestión de sesiones mediante C#/.NET.
+              </li>
+              <li>
+                <strong>MYPExchange:</strong> colaboración en un cotizador de envíos
+                internacionales con APIs y web scraping.
+              </li>
+              <li>
+                <strong>HealthyLife:</strong> contribuciones al catálogo de productos, selector de
+                cantidad y accesibilidad.
+              </li>
+            </ul>
+
+            <p class="exp-privacy-note">
+              Proyectos de repositorio privado; se omiten enlaces internos y detalles confidenciales.
+            </p>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3>AQUALAB — Vida Verde</h3>
+                <p class="exp-subtitle">Sistema IoT de monitoreo hidropónico · ESP32 y Firebase</p>
+              </div>
+              <span class="exp-period">BioExpo UNMSM 2026</span>
+            </div>
+
+            <p class="exp-desc">
+              Participación en un sistema IoT de monitoreo hidropónico basado en ESP32 y Firebase,
+              enfocándome principalmente en documentación técnica, integración de componentes,
+              conexiones y calibración de sensores.
+            </p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 flowxy. Todos los derechos reservados.</p>
+    <!-- 05. Liderazgo -->
+    <section id="liderazgo" class="section" aria-labelledby="liderazgo-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">05.</span>
+          <h2 id="liderazgo-heading">Liderazgo</h2>
+          <div class="section-rule" aria-hidden="true"></div>
         </div>
-    </footer>
+
+        <article class="exp-card leadership-card">
+          <div class="exp-header">
+            <div>
+              <h3>SEMCOMP — FISI UNMSM</h3>
+              <p class="exp-subtitle">Coordinador general de la Comisión de Torneos</p>
+            </div>
+            <span class="exp-period">2026</span>
+          </div>
+
+          <ul class="exp-bullets">
+            <li>
+              Coordinación y organización de torneos de programación competitiva, fútbol y
+              videojuegos.
+            </li>
+            <li>
+              Distribución de tareas, coordinación de voluntarios, logística y seguimiento de
+              actividades.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06. Conocimientos técnicos -->
+    <section id="conocimientos" class="section" aria-labelledby="conocimientos-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">06.</span>
+          <h2 id="conocimientos-heading">Conocimientos técnicos</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="skills-legend" aria-label="Leyenda de nivel de experiencia práctica">
+          <span class="legend-item">
+            <span class="level-dot level-project" aria-hidden="true">●</span>
+            <span>Utilizado en proyectos</span>
+          </span>
+          <span class="legend-item">
+            <span class="level-dot level-basic" aria-hidden="true">○</span>
+            <span>Conocimientos básicos / académicos</span>
+          </span>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Programación</h3>
+            <ul class="skill-chips">
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>C<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>C++<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>C#<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>SQL<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>Python<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>JavaScript<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>Bash<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-basic"><span class="chip-mark" aria-hidden="true">○</span>Rust<span class="visually-hidden"> (conocimientos básicos)</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Backend y desarrollo</h3>
+            <ul class="skill-chips">
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>FastAPI<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>.NET<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>React<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>HTML<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>CSS<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-basic"><span class="chip-mark" aria-hidden="true">○</span>WPF<span class="visually-hidden"> (conocimientos básicos)</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Bases de datos</h3>
+            <ul class="skill-chips">
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>PostgreSQL<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>MongoDB<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>Firebase<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-basic"><span class="chip-mark" aria-hidden="true">○</span>Oracle Database<span class="visually-hidden"> (conocimientos básicos)</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Infraestructura y herramientas</h3>
+            <ul class="skill-chips">
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>Linux<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>Docker<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>Git<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>GitHub<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>Cloudflare<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-project"><span class="chip-mark" aria-hidden="true">●</span>LaTeX<span class="visually-hidden"> (usado en proyectos)</span></li>
+              <li class="chip chip-basic"><span class="chip-mark" aria-hidden="true">○</span>Cisco Packet Tracer<span class="visually-hidden"> (conocimientos básicos)</span></li>
+              <li class="chip chip-basic"><span class="chip-mark" aria-hidden="true">○</span>Ceph<span class="visually-hidden"> (conocimientos básicos)</span></li>
+              <li class="chip chip-basic"><span class="chip-mark" aria-hidden="true">○</span>GFS<span class="visually-hidden"> (conocimientos básicos)</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group skill-group-wide">
+            <h3>Fundamentos de computación</h3>
+            <ul class="skill-chips">
+              <li class="chip chip-foundation">Algoritmos</li>
+              <li class="chip chip-foundation">Estructuras de datos</li>
+              <li class="chip chip-foundation">Sistemas operativos</li>
+              <li class="chip chip-foundation">Redes</li>
+              <li class="chip chip-foundation">Concurrencia</li>
+              <li class="chip chip-foundation">Ingeniería de software</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. GitHub y Contacto -->
+    <section id="contacto" class="section section-contact" aria-labelledby="contacto-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">07.</span>
+          <h2 id="contacto-heading">GitHub y contacto</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Real-time GitHub snapshot -->
+          <div class="github-panel" aria-labelledby="github-panel-title">
+            <div class="github-panel-head">
+              <div>
+                <h3 id="github-panel-title">Actividad en GitHub</h3>
+                <p class="github-handle">@floowxy</p>
+              </div>
+              <a
+                href="https://github.com/floowxy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-inline"
+              >
+                Ver perfil
+              </a>
+            </div>
+
+            <div class="github-stats" id="github-stats">
+              <div class="stat-box">
+                <span class="stat-value" id="gh-repos">—</span>
+                <span class="stat-label">Repos públicos</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="gh-stars">—</span>
+                <span class="stat-label">Estrellas</span>
+              </div>
+              <div class="stat-box stat-box-wide">
+                <span class="stat-value" id="gh-langs">—</span>
+                <span class="stat-label">Lenguajes principales en repos públicos</span>
+              </div>
+            </div>
+
+            <p class="github-source" id="gh-source">
+              Consultando API pública de GitHub…
+            </p>
+          </div>
+
+          <!-- Direct contact channels -->
+          <div class="contact-panel">
+            <h3>Hablemos</h3>
+            <p>
+              Estoy disponible para oportunidades de prácticas preprofesionales, colaboraciones
+              técnicas o consultas sobre cualquiera de mis proyectos.
+            </p>
+
+            <div class="contact-actions">
+              <div class="email-row">
+                <a href="mailto:diego.sotelo@unmsm.edu.pe" class="contact-link contact-email">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span>diego.sotelo@unmsm.edu.pe</span>
+                </a>
+                <button
+                  type="button"
+                  class="btn-copy"
+                  id="copy-email"
+                  data-email="diego.sotelo@unmsm.edu.pe"
+                  aria-label="Copiar correo diego.sotelo@unmsm.edu.pe"
+                >
+                  Copiar
+                </button>
+              </div>
+              <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+
+              <div class="social-row">
+                <a
+                  href="https://github.com/floowxy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                  </svg>
+                  <span>github.com/floowxy</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/diego-alejandro-sotelo-atuncar-aa9a35312/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h4v12H3V9Zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.14V21h-4v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9Z"/>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year">2026</span> Diego Alejandro Sotelo Atuncar · <span class="mono-accent">flowxy</span></p>
+      <p class="footer-meta">UNMSM · Alojado en GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 
 </html>
