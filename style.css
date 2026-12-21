@@ -707,6 +707,124 @@ code {
 }
 
 /* ==========================================================================
+   03. Experiencia colaborativa (RAMAR Software Studio)
+   ========================================================================== */
+.org-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.4rem;
+  margin-block-end: 1.1rem;
+}
+
+.org-banner h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.org-summary {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+  margin-block-start: 0.25rem;
+  max-inline-size: 68ch;
+}
+
+.collab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.collab-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.collab-card:hover {
+  border-color: var(--accent-border);
+  background: var(--bg-hover);
+}
+
+.collab-card-wide {
+  grid-column: 1 / -1;
+}
+
+.card-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+}
+
+.anchor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.anchor-chip .icon {
+  inline-size: 0.72rem;
+  block-size: 0.72rem;
+  color: var(--accent);
+}
+
+.anchor-chip:hover {
+  color: var(--accent-hover);
+  border-color: var(--accent-border);
+}
+
+.collab-card h4 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.card-lead {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.privacy-banner {
+  margin-block-start: 1rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.privacy-banner strong {
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
    03. Proyectos destacados
    ========================================================================== */
 .featured-projects {
