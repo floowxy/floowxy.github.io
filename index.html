@@ -623,127 +623,111 @@
       </div>
     </section>
 
-    <!-- 03. Proyectos destacados -->
-    <section id="proyectos" class="section" aria-labelledby="proyectos-heading">
+    <!-- 05. Proyectos tecnológicos y académicos -->
+    <section id="proyectos" class="section" aria-labelledby="proyectos-heading" data-reveal>
       <div class="container">
         <div class="section-header">
-          <span class="section-index" aria-hidden="true">03.</span>
-          <h2 id="proyectos-heading">Proyectos destacados</h2>
+          <span class="section-index" aria-hidden="true">05.</span>
+          <h2 id="proyectos-heading">Proyectos tecnológicos y académicos</h2>
           <div class="section-rule" aria-hidden="true"></div>
         </div>
 
-        <!-- Featured projects with live captures -->
-        <div class="featured-projects">
-          <article class="project-card project-featured">
-            <a
-              href="https://floowxy.github.io/flowxy-translator/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-thumb"
-              aria-label="Abrir documentación de Flowxy-Translator"
-            >
-              <img
-                src="assets/flowxy-translator-preview.webp"
-                alt="Captura real de la documentación técnica de Flowxy-Translator"
-                width="960"
-                height="540"
-                loading="lazy"
-                decoding="async"
+        <p class="section-intro">
+          Cada proyecto diferencia su categoría (personal, colaborativo o práctica académica), el
+          problema abordado, mi participación real y los aprendizajes técnicos obtenidos.
+        </p>
+
+        <!-- Accessible category filter -->
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos (7)</button>
+          <button type="button" class="filter-btn" data-filter="infraestructura" aria-pressed="false">Infraestructura y Redes (2)</button>
+          <button type="button" class="filter-btn" data-filter="colaborativo" aria-pressed="false">Académicos colaborativos (2)</button>
+          <button type="button" class="filter-btn" data-filter="academico" aria-pressed="false">Académicos y prácticas (3)</button>
+        </div>
+
+        <!-- Visual highlight row (projects with verified real captures) -->
+        <div class="projects-grid">
+          <!-- E. Simulación CPU-GPU (with verified live capture & demo) -->
+          <article id="simulador-cpu-gpu" class="project-card project-card-visual" data-category="academico" tabindex="-1">
+            <div class="project-media-wrap">
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-src="assets/simulador-cpu-gpu-preview.webp"
+                data-lightbox-alt="Captura real de la interfaz web del Simulador CPU–GPU mostrando el pipeline de fotogramas y métricas"
+                data-lightbox-caption="Simulador de procesamiento CPU–GPU — interfaz estática sin backend (Modelos y Simulación, UNMSM 2026)."
+                aria-label="Ampliar captura del Simulador CPU–GPU"
               >
-            </a>
-
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-type">IA Aplicada · API y Web</span>
-              </div>
-              <h3>Flowxy-Translator</h3>
-              <p>
-                Aplicación de transcripción, traducción y generación de subtítulos para contenido
-                audiovisual. Mis aportes incluyen trabajo en la API, configuración de la interfaz y
-                perfiles para diferentes equipos.
-              </p>
-
-              <ul class="tag-list" aria-label="Tecnologías de Flowxy-Translator">
-                <li>Python</li>
-                <li>FastAPI</li>
-                <li>React</li>
-                <li>Whisper</li>
-                <li>NLLB</li>
-                <li>FFmpeg</li>
-              </ul>
-
-              <div class="project-links">
-                <a
-                  href="https://github.com/floowxy/flowxy-translator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn"
-                  aria-label="Repositorio de Flowxy-Translator en GitHub"
+                <img
+                  src="assets/simulador-cpu-gpu-preview.webp"
+                  alt="Captura real de la interfaz web del Simulador CPU–GPU mostrando parámetros, pipeline FIFO y métricas"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
                 >
-                  <span>Repositorio</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-                <a
-                  href="https://floowxy.github.io/flowxy-translator/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn link-btn-accent"
-                  aria-label="Documentación de Flowxy-Translator"
-                >
-                  <span>Documentación</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
+                <span class="media-zoom-badge" aria-hidden="true">
+                  <svg class="icon"><use href="#ic-zoom"></use></svg>
+                  Ampliar
+                </span>
+              </button>
             </div>
-          </article>
-
-          <article class="project-card project-featured">
-            <a
-              href="https://floowxy.github.io/simulador-rendimiento-cpu-gpu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-thumb"
-              aria-label="Abrir demo interactiva del Simulador CPU-GPU"
-            >
-              <img
-                src="assets/simulador-cpu-gpu-preview.webp"
-                alt="Captura real de la interfaz web del Simulador CPU-GPU con pipeline de fotogramas y métricas"
-                width="960"
-                height="540"
-                loading="lazy"
-                decoding="async"
-              >
-            </a>
 
             <div class="project-body">
               <div class="project-meta">
-                <span class="project-type">Simulación · Eventos discretos</span>
+                <span class="project-type">Proyecto académico · Modelos y Simulación</span>
+                <span class="project-year">2026</span>
               </div>
-              <h3>Simulador CPU–GPU</h3>
+              <h3>Simulación del Procesamiento CPU–GPU</h3>
               <p>
-                Simulador académico por eventos discretos del procesamiento de fotogramas,
-                incluyendo colas, FPS, latencia y utilización de recursos. Cuenta con
-                implementaciones en Python y JavaScript y seis pruebas verificadas.
+                Simulador por eventos discretos que modela el flujo de fotogramas desde la
+                preparación en CPU, pasando por una cola FIFO acotada con contrapresión, hasta el
+                renderizado en GPU.
               </p>
-              <p class="project-note">
-                Simulación didáctica de modelado académico; no es una herramienta de benchmark de
-                hardware real.
+              <p class="scope-note">
+                Simulación académica reproducible; no es un benchmark ni mide el rendimiento de una
+                computadora física.
               </p>
 
-              <ul class="tag-list" aria-label="Tecnologías de Simulador CPU-GPU">
-                <li>Python</li>
-                <li>JavaScript</li>
+              <ul class="tag-list" aria-label="Tecnologías del Simulador CPU-GPU">
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-code"></use></svg>Python</li>
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-code"></use></svg>JavaScript</li>
                 <li>Eventos discretos</li>
-                <li>6 pruebas verificadas</li>
+                <li>6 pruebas unitarias y paridad</li>
               </ul>
+
+              <details class="detail-disclosure">
+                <summary>Ver problema, modelo técnico y resultados</summary>
+                <div class="detail-body">
+                  <dl class="detail-list">
+                    <div>
+                      <dt>Problema y objetivo</dt>
+                      <dd>
+                        Estudiar cómo el desbalance entre la preparación en CPU y el procesamiento en
+                        GPU genera colas, latencia, caídas de FPS y cuellos de botella bajo
+                        distintos escenarios controlados.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Funcionamiento general</dt>
+                      <dd>
+                        Calendario de eventos discretos sin librerías externas, implementado en
+                        paralelo en Python y JavaScript. Modela tiempos de servicio lognormales
+                        (Box–Muller determinista con semilla), capacidad de cola, contrapresión,
+                        FPS, latencia (media/mediana/P95) y utilización de recursos.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Resultados y aprendizajes</dt>
+                      <dd>
+                        Interfaz estática desplegada en GitHub Pages sin backend y suite de 6
+                        pruebas verificadas que validan invariantes de simulación y paridad entre
+                        los motores Python y JS.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
 
               <div class="project-links">
                 <a
@@ -751,129 +735,164 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="link-btn"
-                  aria-label="Repositorio de Simulador CPU-GPU en GitHub"
                 >
+                  <svg class="icon" aria-hidden="true"><use href="#ic-github"></use></svg>
                   <span>Repositorio</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
                 </a>
                 <a
                   href="https://floowxy.github.io/simulador-rendimiento-cpu-gpu/"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="link-btn link-btn-accent"
-                  aria-label="Demo interactiva de Simulador CPU-GPU"
                 >
-                  <span>Demo</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
+                  <span>Demo interactiva</span>
+                  <svg class="icon" aria-hidden="true"><use href="#ic-external"></use></svg>
                 </a>
               </div>
             </div>
           </article>
-        </div>
 
-        <!-- Additional projects ordered by professional relevance -->
-        <div class="projects-grid">
-          <article class="project-card">
+          <!-- G. Infraestructura de Redes Empresariales (with real Packet Tracer topology capture) -->
+          <article id="redes-empresariales" class="project-card project-card-visual" data-category="infraestructura" tabindex="-1">
+            <div class="project-media-wrap">
+              <button
+                type="button"
+                class="media-trigger media-trigger-diagram"
+                data-lightbox-src="assets/redes-topologia.webp"
+                data-lightbox-alt="Captura real de la topología empresarial simulada en Cisco Packet Tracer con cinco sedes, ISP y nube WAN Frame Relay"
+                data-lightbox-caption="Topología real trabajada en Cisco Packet Tracer: 5 sedes (Central, Agencia Sur, Planta, Soporte Norte, Soporte Sur), OSPF, EIGRP, redistribución, ACL y PAT."
+                aria-label="Ampliar captura de la topología en Cisco Packet Tracer"
+              >
+                <img
+                  src="assets/redes-topologia.webp"
+                  alt="Captura real de la topología multi-sede en Cisco Packet Tracer con routers, switches, direccionamiento IP y enlaces activos"
+                  width="1280"
+                  height="576"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="media-zoom-badge" aria-hidden="true">
+                  <svg class="icon"><use href="#ic-zoom"></use></svg>
+                  Ampliar topología
+                </span>
+              </button>
+            </div>
+
             <div class="project-body">
               <div class="project-meta">
-                <span class="project-type">Compiladores · Colaborativo</span>
+                <span class="project-type">Proyecto académico · Redes y Comunicaciones</span>
+                <span class="project-year">2026</span>
               </div>
-              <h3>FlowxyRust — Lenguajes y Compiladores</h3>
+              <h3>Infraestructura de Redes Empresariales</h3>
               <p>
-                Proyecto académico colaborativo de un analizador léxico y sintáctico LL(1)
-                implementado en C++17, con tabla de símbolos, trazas de análisis y casos de prueba.
+                Diseño, configuración y verificación de una infraestructura corporativa multi-sede
+                simulada en Cisco Packet Tracer con enrutamiento dinámico híbrido, políticas de
+                seguridad y salida hacia Internet.
+              </p>
+              <p class="scope-note">
+                Infraestructura académica simulada en Cisco Packet Tracer; no corresponde a un
+                despliegue empresarial en producción.
               </p>
 
-              <ul class="tag-list" aria-label="Tecnologías de FlowxyRust">
-                <li>C++17</li>
-                <li>LL(1)</li>
-                <li>Tabla de símbolos</li>
-                <li>Pruebas</li>
+              <ul class="tag-list" aria-label="Tecnologías de Redes Empresariales">
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-network"></use></svg>Cisco Packet Tracer</li>
+                <li>OSPF y EIGRP</li>
+                <li>Redistribución</li>
+                <li>ACL y PAT</li>
+                <li>VLANs / SSH</li>
               </ul>
 
-              <div class="project-links">
-                <a
-                  href="https://github.com/floowxy/LenguajesCompiladores"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn"
-                  aria-label="Repositorio de FlowxyRust Lenguajes y Compiladores en GitHub"
-                >
-                  <span>Repositorio</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
+              <details class="detail-disclosure">
+                <summary>Ver arquitectura de red, políticas y verificación</summary>
+                <div class="detail-body">
+                  <dl class="detail-list">
+                    <div>
+                      <dt>Problema y objetivo</dt>
+                      <dd>
+                        Interconectar múltiples sedes corporativas (Central, Agencia Sur, Planta,
+                        Soporte Norte y Soporte Sur) mediante enlaces seriales y nube WAN Frame
+                        Relay asegurando segmentación, control de acceso y salida controlada al ISP.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Configuración y protocolos</dt>
+                      <dd>
+                        Enrutamiento dinámico con <strong>OSPF</strong> y <strong>EIGRP</strong>,
+                        redistribución de rutas entre dominios, segmentación por VLANs, acceso
+                        administrativo por SSH v2, traducción de direcciones mediante
+                        <strong>PAT</strong> y políticas de filtrado con <strong>ACL</strong>.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Verificación y aprendizajes</dt>
+                      <dd>
+                        Validación de tablas de enrutamiento, adyacencias de vecinos, traducciones
+                        NAT/PAT, pruebas de filtrado HTTP/ICMP y documentación de limitaciones del
+                        entorno simulado frente a equipos físicos.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
             </div>
           </article>
 
-          <article class="project-card">
+          <!-- A. Overleaf FISI Toolkit -->
+          <article id="overleaf-fisi-toolkit" class="project-card" data-category="infraestructura" tabindex="-1">
             <div class="project-body">
               <div class="project-meta">
-                <span class="project-type">Algoritmos · Académico</span>
-              </div>
-              <h3>Advanced Data Structures</h3>
-              <p>
-                Implementaciones académicas de búsqueda de patrones KMP, fuerza bruta, tablas hash,
-                árboles y arreglos de sufijos, además de experimentación con HyperLogLog.
-              </p>
-
-              <ul class="tag-list" aria-label="Tecnologías de Advanced Data Structures">
-                <li>Rust</li>
-                <li>C++</li>
-                <li>KMP</li>
-                <li>HyperLogLog</li>
-              </ul>
-
-              <div class="project-links">
-                <a
-                  href="https://github.com/floowxy/advanced-data-structures"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn"
-                  aria-label="Repositorio de Advanced Data Structures en GitHub"
-                >
-                  <span>Repositorio</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-type">Infraestructura · Despliegue</span>
+                <span class="project-type">Proyecto personal de infraestructura</span>
+                <span class="project-year">2025 – Presente</span>
               </div>
               <h3>Overleaf FISI Toolkit</h3>
               <p>
-                Adaptación y configuración de Overleaf Community Edition para su despliegue mediante
-                Docker sobre Linux y acceso remoto con Cloudflare Tunnel. Enfoque en empaquetado,
-                operación y despliegue de la edición comunitaria existente.
+                Adaptación, configuración y despliegue de <strong>Overleaf Community Edition</strong>
+                sobre Linux mediante Docker, junto con acceso remoto seguro a través de Cloudflare
+                Tunnel y documentación del proceso de instalación.
+              </p>
+              <p class="scope-note">
+                Implementación de despliegue sobre Overleaf Community Edition (no desarrollado desde
+                cero). Sin enlace de demo activa mientras el servicio no esté en línea.
               </p>
 
               <ul class="tag-list" aria-label="Tecnologías de Overleaf FISI Toolkit">
-                <li>Docker</li>
-                <li>Linux</li>
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-server"></use></svg>Docker</li>
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-terminal"></use></svg>Linux / Bash</li>
                 <li>Cloudflare Tunnel</li>
-                <li>Bash</li>
-                <li>MongoDB</li>
+                <li>DNS / Dominios</li>
+                <li>MongoDB / Redis</li>
               </ul>
+
+              <details class="detail-disclosure">
+                <summary>Ver objetivo, despliegue y aprendizajes</summary>
+                <div class="detail-body">
+                  <dl class="detail-list">
+                    <div>
+                      <dt>Objetivo</dt>
+                      <dd>
+                        Comprender de forma práctica cómo desplegar, operar y exponer un servicio
+                        web compuesto por múltiples contenedores fuera de <code>localhost</code>.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Implementación</dt>
+                      <dd>
+                        Configuración del entorno y variables (<code>variables.env</code>), manejo de
+                        volúmenes persistentes (MongoDB, Redis, datos), mapeo de puertos/servicios,
+                        enrutamiento DNS y exposición con Cloudflare Tunnel sin abrir puertos
+                        directos en el firewall.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Resultados y aprendizajes</dt>
+                      <dd>
+                        Guías reproducibles de instalación, administración básica de contenedores y
+                        prácticas de protección de credenciales mediante <code>.gitignore</code>.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
 
               <div class="project-links">
                 <a
@@ -881,37 +900,270 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="link-btn"
-                  aria-label="Repositorio de Overleaf FISI Toolkit en GitHub"
                 >
+                  <svg class="icon" aria-hidden="true"><use href="#ic-github"></use></svg>
                   <span>Repositorio</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
                 </a>
               </div>
             </div>
           </article>
 
-          <article class="project-card">
+          <!-- B. FlowxyRust — Lenguajes y Compiladores -->
+          <article id="flowxyrust" class="project-card" data-category="colaborativo" tabindex="-1">
             <div class="project-body">
               <div class="project-meta">
-                <span class="project-type">Análisis Numérico · Colaborativo</span>
+                <span class="project-type">Proyecto académico colaborativo · Compiladores</span>
+                <span class="project-year">2026</span>
               </div>
-              <h3>Lotka-Volterra</h3>
+              <h3>FlowxyRust — Lenguajes y Compiladores</h3>
               <p>
-                Proyecto académico colaborativo de simulación numérica del modelo depredador-presa
-                mediante Runge-Kutta de cuarto orden (RK4). Mis aportes incluyen la aplicación
-                interactiva, interfaz, instalación y documentación.
+                Proyecto académico colaborativo de definición de un lenguaje propio inspirado en
+                Rust con palabras clave en español, junto con su analizador léxico y analizador
+                sintáctico predictivo <strong>LL(1)</strong> en <strong>C++17</strong>.
+              </p>
+
+              <ul class="tag-list" aria-label="Tecnologías de FlowxyRust">
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-code"></use></svg>C++17</li>
+                <li>Gramáticas BNF/EBNF</li>
+                <li>Lexer + Tabla de símbolos</li>
+                <li>Parser LL(1) · TAS</li>
+                <li>Makefile y pruebas</li>
+              </ul>
+
+              <details class="detail-disclosure">
+                <summary>Ver alcance verificado en el repositorio y aprendizajes</summary>
+                <div class="detail-body">
+                  <dl class="detail-list">
+                    <div>
+                      <dt>Problema y objetivo</dt>
+                      <dd>
+                        Comprender paso a paso cómo un compilador analiza un programa fuente, desde
+                        la especificación formal del lenguaje hasta la validación sintáctica con
+                        traza detallada.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Alcance implementado</dt>
+                      <dd>
+                        Documentación formal (definición del lenguaje, gramática y tokens),
+                        analizador léxico modular (códigos 100–4000 y manejo de errores 911), tabla
+                        de símbolos, analizador sintáctico LL(1) con 185 producciones (conjuntos
+                        FIRST/FOLLOW y tabla TAS), modo interactivo y casos de prueba
+                        (<code>test_basico.txt</code>, <code>test_errores.txt</code> y ejemplo
+                        completo).
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Aprendizajes</dt>
+                      <dd>
+                        Relación directa entre teoría de lenguajes formales, eliminación de
+                        ambigüedades para gramáticas LL(1), diseño modular en C++17 y trabajo
+                        colaborativo documentado.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/LenguajesCompiladores"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#ic-github"></use></svg>
+                  <span>Repositorio</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- C. Estructuras de Datos Avanzadas -->
+          <article id="estructuras-avanzadas" class="project-card" data-category="academico" tabindex="-1">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Prácticas académicas y experimentación</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3>Estructuras de Datos Avanzadas</h3>
+              <p>
+                Colección de prácticas del curso para conectar teoría algorítmica con su
+                implementación y comportamiento práctico en <strong>Rust</strong> y
+                <strong>C++</strong>.
+              </p>
+              <p class="scope-note">
+                Repositorio de prácticas y estudio académico; no constituye una biblioteca comercial
+                ni herramienta de producción.
+              </p>
+
+              <ul class="tag-list" aria-label="Temas y tecnologías de Estructuras de Datos Avanzadas">
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-code"></use></svg>Rust</li>
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-code"></use></svg>C++</li>
+                <li>Fuerza bruta y KMP</li>
+                <li>Tablas Hash</li>
+                <li>Suffix Trees / Arrays</li>
+                <li>HyperLogLog</li>
+              </ul>
+
+              <details class="detail-disclosure">
+                <summary>Ver estructuras implementadas y enfoque de estudio</summary>
+                <div class="detail-body">
+                  <dl class="detail-list">
+                    <div>
+                      <dt>Temas abordados</dt>
+                      <dd>
+                        Búsqueda de patrones por fuerza bruta (<code>O(n·m)</code>), algoritmo
+                        <strong>Knuth-Morris-Pratt (KMP)</strong> con arreglo LPS
+                        (<code>O(n + m)</code>), <strong>tablas hash</strong> con resolución de
+                        colisiones mediante encadenamiento separado, <strong>árboles de sufijos
+                        (Ukkonen)</strong>, <strong>arreglos de sufijos</strong> y estimación
+                        probabilística de cardinalidad con <strong>HyperLogLog</strong>.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Objetivo y aprendizajes</dt>
+                      <dd>
+                        Traducir análisis de complejidad asintótica a código ejecutable, comparar
+                        enfoques exactos frente a probabilísticos y explorar el modelo de memoria en
+                        Rust y C++.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/advanced-data-structures"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#ic-github"></use></svg>
+                  <span>Repositorio</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- D. Sistema Operativo xv6 -->
+          <article id="xv6-riscv" class="project-card" data-category="academico" tabindex="-1">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Práctica académica · Sistemas Operativos Avanzados</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3>Sistema Operativo xv6 (RISC-V)</h3>
+              <p>
+                Entorno de estudio y experimentación sobre el sistema operativo educativo
+                <strong>xv6</strong> (arquitectura RISC-V) para comprender el funcionamiento de las
+                llamadas al sistema y la frontera entre programas de usuario y el kernel.
+              </p>
+              <p class="scope-note">
+                Fork estrictamente educativo para estudio y práctica académica; no implica autoría
+                sobre xv6 ni contribución al proyecto original de MIT.
+              </p>
+
+              <ul class="tag-list" aria-label="Temas de estudio en xv6-riscv">
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-cpu"></use></svg>C</li>
+                <li>RISC-V</li>
+                <li>Llamadas al sistema</li>
+                <li>Espacio usuario / kernel</li>
+                <li>Sistemas de archivos</li>
+              </ul>
+
+              <details class="detail-disclosure">
+                <summary>Ver áreas exploradas y aprendizaje en bajo nivel</summary>
+                <div class="detail-body">
+                  <dl class="detail-list">
+                    <div>
+                      <dt>Propósito académico</dt>
+                      <dd>
+                        Utilizar un kernel compacto y legible para estudiar cómo se organizan los
+                        procesos, las llamadas al sistema (<em>syscalls</em>), la transición entre
+                        modo usuario y modo kernel, y las estructuras internas del sistema de
+                        archivos.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Aprendizajes</dt>
+                      <dd>
+                        Lectura de código real de sistemas en C de bajo nivel, comprensión práctica
+                        de la arquitectura RISC-V y vínculo entre la teoría de sistemas operativos y
+                        su ejecución concreta.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/floowxy/xv6-riscv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-btn"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#ic-github"></use></svg>
+                  <span>Repositorio de estudio</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- F. Simulación Numérica Lotka-Volterra -->
+          <article id="lotka-volterra" class="project-card project-card-wide" data-category="colaborativo" tabindex="-1">
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Proyecto académico colaborativo · Análisis Numérico</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3>Simulación Numérica Lotka-Volterra</h3>
+              <p>
+                Proyecto académico colaborativo que aplica métodos numéricos al modelo matemático
+                depredador-presa mediante <strong>Runge-Kutta de cuarto orden (RK4)</strong>,
+                integrando visualización interactiva, animaciones matemáticas y documentación formal.
               </p>
 
               <ul class="tag-list" aria-label="Tecnologías de Lotka-Volterra">
-                <li>Python</li>
-                <li>RK4</li>
-                <li>FastAPI</li>
-                <li>Dash / Plotly</li>
+                <li><svg class="tag-icon" aria-hidden="true"><use href="#ic-code"></use></svg>Python</li>
+                <li>Runge-Kutta (RK4)</li>
+                <li>Dash y Plotly</li>
+                <li>Manim</li>
+                <li>LaTeX</li>
               </ul>
+
+              <details class="detail-disclosure">
+                <summary>Ver funcionamiento, mi participación y aprendizajes</summary>
+                <div class="detail-body">
+                  <dl class="detail-list">
+                    <div>
+                      <dt>Problema y funcionamiento</dt>
+                      <dd>
+                        Resolución numérica del sistema de ecuaciones diferenciales de
+                        Lotka-Volterra mediante RK4 (error global <code>O(h⁴)</code>), explorando
+                        evolución temporal, plano de fases y órbitas de estabilidad a través de
+                        gráficos interactivos con Dash/Plotly y animaciones generadas con Manim.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Mi participación</dt>
+                      <dd>
+                        Aportes en la aplicación, la interfaz, las instrucciones de instalación y la
+                        documentación matemática y técnica en LaTeX, dentro de un esfuerzo grupal.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Aprendizajes</dt>
+                      <dd>
+                        Integración de modelos matemáticos con herramientas de visualización en
+                        Python, reproducibilidad del entorno y redacción técnica formal.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
 
               <div class="project-links">
                 <a
@@ -919,53 +1171,9 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="link-btn"
-                  aria-label="Repositorio de Lotka-Volterra en GitHub"
                 >
+                  <svg class="icon" aria-hidden="true"><use href="#ic-github"></use></svg>
                   <span>Repositorio</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card project-card-wide">
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-type">Sistemas Operativos · Contribución en C</span>
-              </div>
-              <h3>xv6-riscv — Instrumentación de caché de bloques y log</h3>
-              <p>
-                Contribución puntual en C sobre el sistema operativo educativo xv6 (RISC-V):
-                instrumentación de la caché de bloques (<code>kernel/bio.c</code>) y trazado del
-                registro de transacciones (<code>kernel/log.c</code>), junto con llamada al sistema
-                y utilidad de lectura en espacio de usuario.
-              </p>
-
-              <ul class="tag-list" aria-label="Tecnologías de xv6-riscv">
-                <li>C</li>
-                <li>RISC-V</li>
-                <li>xv6</li>
-                <li>Kernel / Syscalls</li>
-              </ul>
-
-              <div class="project-links">
-                <a
-                  href="https://github.com/floowxy/xv6-riscv/commit/b1305908fe00c01e35429137ff633ebed69058b2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn"
-                  aria-label="Ver commit de instrumentación en xv6-riscv en GitHub"
-                >
-                  <span>Ver commit</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
                 </a>
               </div>
             </div>
@@ -1200,6 +1408,23 @@
       </div>
     </section>
   </main>
+
+  <!-- Native modal dialog for inspecting real technical visuals -->
+  <dialog id="media-lightbox" class="media-lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-surface">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <form method="dialog">
+          <button type="submit" class="lightbox-close" aria-label="Cerrar imagen ampliada">
+            Cerrar
+          </button>
+        </form>
+      </div>
+      <div class="lightbox-frame">
+        <img id="lightbox-img" src="" alt="" decoding="async">
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">
