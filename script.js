@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // 1. Mobile navigation toggle (accessible keyboard & outside click handling)
   const navToggle = document.getElementById('nav-toggle');
   const navMenu = document.getElementById('nav-menu');
@@ -68,13 +70,119 @@
           setActive(visible[0].target.id);
         }
       },
-      { rootMargin: '-25% 0px -60% 0px', threshold: [0.1, 0.4] }
+      { rootMargin: '-22% 0px -62% 0px', threshold: [0.08, 0.35] }
     );
 
     sectionMap.forEach(({ section }) => observer.observe(section));
   }
 
-  // 3. Copy email helper with live-region feedback
+  // 3. Project category filter
+  const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+  const projectCards = Array.from(document.querySelectorAll('.projects-grid .project-card[data-category]'));
+
+  const applyFilter = (category) => {
+    filterButtons.forEach((btn) => {
+      const active = btn.dataset.filter === category;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    projectCards.forEach((card) => {
+      const match = category === 'all' || card.dataset.category === category;
+      card.hidden = !match;
+    });
+  };
+
+  if (filterButtons.length > 0 && projectCards.length > 0) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filter || 'all');
+      });
+    });
+  }
+
+  // 4. Deep-link hash support (#mypexchange, #ramar-attendance, #semcomp, projects)
+  const openHashTarget = () => {
+    const rawHash = window.location.hash;
+    if (!rawHash || rawHash.length < 2) return;
+
+    const targetId = decodeURIComponent(rawHash.slice(1));
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    // Ensure filtered project cards are visible when linked directly
+    if (target.hidden) {
+      applyFilter('all');
+    }
+
+    // Auto-expand disclosure details inside the linked card so CV reviewers see full context
+    const disclosure = target.querySelector('details.detail-disclosure');
+    if (disclosure) {
+      disclosure.open = true;
+    }
+
+    // Make sure reveal animations never hide a deep-linked section
+    const parentSection = target.closest('[data-reveal]');
+    if (parentSection) {
+      parentSection.classList.add('is-visible');
+    }
+  };
+
+  openHashTarget();
+  window.addEventListener('hashchange', openHashTarget);
+
+  // 5. Subtle scroll-reveal for sections (progressive enhancement)
+  const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealNodes.length > 0) {
+    document.documentElement.classList.add('js-reveal');
+
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px 80px 0px', threshold: 0 }
+    );
+
+    revealNodes.forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        node.classList.add('is-visible');
+      } else {
+        revealObserver.observe(node);
+      }
+    });
+  }
+
+  // 6. Native <dialog> lightbox for inspecting real technical screenshots
+  const lightbox = document.getElementById('media-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const mediaTriggers = Array.from(document.querySelectorAll('.media-trigger[data-lightbox-src]'));
+
+  if (lightbox && lightboxImg && lightboxCaption && typeof lightbox.showModal === 'function') {
+    mediaTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        lightboxImg.src = trigger.dataset.lightboxSrc || '';
+        lightboxImg.alt = trigger.dataset.lightboxAlt || '';
+        lightboxCaption.textContent = trigger.dataset.lightboxCaption || '';
+        lightbox.showModal();
+      });
+    });
+
+    // Backdrop click fallback for browsers without native closedby="any"
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+  }
+
+  // 7. Copy email helper with live-region feedback
   const copyBtn = document.getElementById('copy-email');
   const copyFeedback = document.getElementById('copy-feedback');
 
@@ -95,26 +203,26 @@
     });
   }
 
-  // 4. Real GitHub public statistics (cached in sessionStorage to avoid rate limits)
+  // 8. Real GitHub public statistics (cached in sessionStorage to avoid rate limits)
   const reposEl = document.getElementById('gh-repos');
-  const starsEl = document.getElementById('gh-stars');
-  const langsEl = document.getElementById('gh-langs');
+  const ownReposEl = document.getElementById('gh-own-repos');
+  const activityEl = document.getElementById('gh-activity');
   const sourceEl = document.getElementById('gh-source');
 
-  const CACHE_KEY = 'flowxy_gh_stats_v1';
+  const CACHE_KEY = 'flowxy_gh_stats_v2';
   const CACHE_TTL_MS = 30 * 60 * 1000;
 
   const renderGithubStats = (data) => {
     if (reposEl) reposEl.textContent = String(data.publicRepos);
-    if (starsEl) starsEl.textContent = String(data.totalStars);
-    if (langsEl) langsEl.textContent = data.topLanguages.join(' · ') || '—';
+    if (ownReposEl) ownReposEl.textContent = String(data.ownRepos);
+    if (activityEl) activityEl.textContent = data.activitySummary;
     if (sourceEl) {
       sourceEl.textContent = `Fuente: API pública de GitHub (actualizado ${data.fetchedAt}).`;
     }
   };
 
   const loadGithubStats = async () => {
-    if (!reposEl || !starsEl || !langsEl || !sourceEl) return;
+    if (!reposEl || !ownReposEl || !activityEl || !sourceEl) return;
 
     try {
       const cachedRaw = sessionStorage.getItem(CACHE_KEY);
@@ -130,13 +238,11 @@
     }
 
     try {
-      const [userRes, reposRes] = await Promise.all([
-        fetch('https://api.github.com/users/floowxy', {
-          headers: { Accept: 'application/vnd.github+json' },
-        }),
-        fetch('https://api.github.com/users/floowxy/repos?per_page=100&type=owner', {
-          headers: { Accept: 'application/vnd.github+json' },
-        }),
+      const headers = { Accept: 'application/vnd.github+json' };
+      const [userRes, reposRes, eventsRes] = await Promise.all([
+        fetch('https://api.github.com/users/floowxy', { headers }),
+        fetch('https://api.github.com/users/floowxy/repos?per_page=100&type=owner', { headers }),
+        fetch('https://api.github.com/users/floowxy/events/public?per_page=30', { headers }),
       ]);
 
       if (!userRes.ok || !reposRes.ok) {
@@ -145,24 +251,22 @@
 
       const user = await userRes.json();
       const repos = await reposRes.json();
+      const events = eventsRes.ok ? await eventsRes.json() : [];
 
+      const ownRepos = Array.isArray(repos) ? repos.filter((r) => !r.fork).length : 0;
       const totalStars = Array.isArray(repos)
         ? repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
         : 0;
+      const recentPRs = Array.isArray(events)
+        ? events.filter((ev) => ev.type === 'PullRequestEvent').length
+        : 0;
+      const recentEvents = Array.isArray(events) ? events.length : 0;
 
-      const langCounts = {};
-      if (Array.isArray(repos)) {
-        repos.forEach((repo) => {
-          if (repo.language) {
-            langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
-          }
-        });
-      }
-
-      const topLanguages = Object.entries(langCounts)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 3)
-        .map(([lang]) => lang);
+      const summaryParts = [];
+      if (totalStars > 0) summaryParts.push(`${totalStars} estrellas`);
+      if (recentPRs > 0) summaryParts.push(`${recentPRs} PRs recientes`);
+      if (recentEvents > 0) summaryParts.push(`${recentEvents} eventos públicos recientes`);
+      const activitySummary = summaryParts.join(' · ') || 'Perfil público activo';
 
       const fetchedAt = new Date().toLocaleDateString('es-PE', {
         day: '2-digit',
@@ -172,22 +276,20 @@
 
       const payload = {
         publicRepos: user.public_repos ?? 0,
-        totalStars,
-        topLanguages,
+        ownRepos,
+        activitySummary,
         fetchedAt,
       };
 
       try {
-        sessionStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ timestamp: Date.now(), payload })
-        );
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), payload }));
       } catch {
         // Ignore storage errors
       }
 
       renderGithubStats(payload);
     } catch {
+      if (activityEl) activityEl.textContent = 'Ver actividad en github.com/floowxy';
       sourceEl.textContent =
         'No se pudo consultar la API pública de GitHub en este momento. Revisa el perfil directamente en github.com/floowxy.';
     }
@@ -195,7 +297,7 @@
 
   loadGithubStats();
 
-  // 5. Footer year
+  // 9. Footer year
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
