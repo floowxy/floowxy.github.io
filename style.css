@@ -625,66 +625,85 @@ code {
 }
 
 /* ==========================================================================
-   02. Áreas de interés
+   02. Formación académica
    ========================================================================== */
-.areas-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.area-card {
+.edu-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 1.2rem 1.25rem;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  padding: 1.35rem 1.5rem;
 }
 
-.area-card:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-hover);
+.edu-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-block-end: 0.95rem;
 }
 
-.area-card h3 {
-  font-size: 0.98rem;
+.edu-header h3 {
+  font-size: 1.12rem;
   font-weight: 600;
   color: var(--text);
-  margin-block-end: 0.45rem;
-  line-height: 1.35;
 }
 
-.area-card p {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
+.edu-degree {
+  font-size: 0.92rem;
+  color: var(--accent);
+  margin-block-start: 0.15rem;
 }
 
-.area-card-future {
-  border-style: dashed;
-}
-
-.area-card-top {
+.edu-badges {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-block-end: 0.45rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
-.area-card-top h3 {
-  margin-block-end: 0;
-}
-
-.pill-muted {
+.pill-accent {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-subtle);
-  padding: 0.15rem 0.5rem;
+  font-size: 0.76rem;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   white-space: nowrap;
+}
+
+.edu-intro {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-block-end: 1rem;
+}
+
+.foundation-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.55rem;
+}
+
+.foundation-grid li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.52rem 0.8rem;
+}
+
+.foundation-grid li::before {
+  content: "";
+  inline-size: 0.38rem;
+  block-size: 0.38rem;
+  border-radius: 2px;
+  background: var(--accent);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
