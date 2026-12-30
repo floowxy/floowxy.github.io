@@ -8,7 +8,7 @@
   <meta name="description"
     content="Portafolio técnico de Diego Alejandro Sotelo Atuncar (flowxy), estudiante de Ciencias de la Computación en la UNMSM (FISI). Desarrollo de software, backend, sistemas operativos, infraestructura Linux y proyectos académicos y colaborativos.">
   <meta name="author" content="Diego Alejandro Sotelo Atuncar">
-  <meta name="theme-color" content="#171a1e">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://floowxy.github.io/">
 
   <!-- Open Graph / Social -->
@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
@@ -209,8 +209,8 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-meta">
-            <span class="hero-handle">flowxy</span>
-            <span class="hero-meta-rule" aria-hidden="true"></span>
+            <span class="badge-handle">flowxy</span>
+            <span class="meta-separator" aria-hidden="true">·</span>
             <span class="badge-status">
               <span class="status-dot" aria-hidden="true"></span>
               Buscando prácticas preprofesionales
@@ -271,7 +271,7 @@
               >
             </picture>
           </div>
-          <p class="hero-location"><span>UNMSM · FISI</span><span>Lima, Perú</span></p>
+          <p class="hero-location">UNMSM · FISI · Lima, Perú</p>
         </div>
       </div>
     </section>
@@ -620,12 +620,10 @@
     <!-- 05. Proyectos tecnológicos y académicos -->
     <section id="proyectos" class="section" aria-labelledby="proyectos-heading" data-reveal>
       <div class="container">
-        <div class="projects-heading-row">
-          <div class="section-header">
-            <span class="section-index" aria-hidden="true">05 /</span>
-            <h2 id="proyectos-heading">Proyectos tecnológicos y académicos</h2>
-          </div>
-          <p class="projects-count"><span>07</span> trabajos documentados</p>
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">05.</span>
+          <h2 id="proyectos-heading">Proyectos tecnológicos y académicos</h2>
+          <div class="section-rule" aria-hidden="true"></div>
         </div>
 
         <p class="section-intro">
@@ -634,14 +632,11 @@
         </p>
 
         <!-- Accessible category filter -->
-        <div class="project-controls">
-          <span class="filter-label">Filtrar por</span>
-          <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos <span>07</span></button>
-            <button type="button" class="filter-btn" data-filter="infraestructura" aria-pressed="false">Infraestructura y Redes <span>02</span></button>
-            <button type="button" class="filter-btn" data-filter="colaborativo" aria-pressed="false">Académicos colaborativos <span>02</span></button>
-            <button type="button" class="filter-btn" data-filter="academico" aria-pressed="false">Académicos y prácticas <span>03</span></button>
-          </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos (7)</button>
+          <button type="button" class="filter-btn" data-filter="infraestructura" aria-pressed="false">Infraestructura y Redes (2)</button>
+          <button type="button" class="filter-btn" data-filter="colaborativo" aria-pressed="false">Académicos colaborativos (2)</button>
+          <button type="button" class="filter-btn" data-filter="academico" aria-pressed="false">Académicos y prácticas (3)</button>
         </div>
 
         <!-- Visual highlight row (projects with verified real captures) -->
@@ -838,17 +833,6 @@
 
           <!-- A. Overleaf FISI Toolkit -->
           <article id="overleaf-fisi-toolkit" class="project-card" data-category="infraestructura" tabindex="-1">
-            <div class="project-demo project-demo-deploy" role="img" aria-label="Esquema conceptual: Cloudflare Tunnel conecta con un despliegue de Overleaf Community Edition en Linux y Docker; MongoDB y Redis aparecen como servicios del entorno.">
-              <span class="demo-kicker">ESQUEMA DE DESPLIEGUE</span>
-              <div class="deploy-route">
-                <div class="deploy-node deploy-edge"><span>01</span><strong>Cloudflare</strong><small>Tunnel</small></div>
-                <span class="route-line" aria-hidden="true"></span>
-                <div class="deploy-node deploy-host"><span>02</span><strong>Linux</strong><small>Docker</small></div>
-                <span class="route-line" aria-hidden="true"></span>
-                <div class="deploy-stack"><div class="deploy-node deploy-main"><span>03</span><strong>Overleaf</strong><small>Community Edition</small></div><div class="deploy-services"><span>MongoDB</span><span>Redis</span></div></div>
-              </div>
-              <span class="demo-footnote">Acceso remoto · contenedores · servicios</span>
-            </div>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-type">Proyecto personal de infraestructura</span>
@@ -920,12 +904,6 @@
 
           <!-- B. FlowxyRust — Lenguajes y Compiladores -->
           <article id="flowxyrust" class="project-card" data-category="colaborativo" tabindex="-1">
-            <div class="project-demo project-demo-compiler" role="img" aria-label="Esquema conceptual del compilador documentado: programa fuente, análisis léxico, tabla de símbolos y parser LL(1) con tabla TAS.">
-              <span class="demo-kicker">RECORRIDO DEL LENGUAJE</span>
-              <div class="compiler-source"><span>FUENTE</span><b>Lenguaje con palabras clave en español</b></div>
-              <div class="compiler-stages"><span><i>01</i> Lexer</span><span><i>02</i> Tabla de símbolos</span><span><i>03</i> Parser LL(1)</span><span><i>04</i> Tabla TAS</span></div>
-              <span class="demo-footnote">C++17 · gramática BNF / EBNF</span>
-            </div>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-type">Proyecto académico colaborativo · Compiladores</span>
@@ -997,11 +975,6 @@
 
           <!-- C. Estructuras de Datos Avanzadas -->
           <article id="estructuras-avanzadas" class="project-card" data-category="academico" tabindex="-1">
-            <div class="project-demo project-demo-structures" role="img" aria-label="Índice conceptual de temas del repositorio: búsqueda de patrones, estructuras de indexación y estimación probabilística.">
-              <span class="demo-kicker">ÍNDICE DE PRÁCTICAS</span>
-              <div class="structure-map"><div><span>01 / BÚSQUEDA</span><strong>KMP</strong><small>arreglo LPS</small></div><div><span>02 / ÍNDICE</span><strong>Suffix tree</strong><small>Suffix array</small></div><div><span>03 / RESUMEN</span><strong>HyperLogLog</strong><small>estructura probabilística</small></div></div>
-              <span class="demo-footnote">Rust · C++</span>
-            </div>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-type">Prácticas académicas y experimentación</span>
@@ -1070,11 +1043,6 @@
 
           <!-- D. Sistema Operativo xv6 -->
           <article id="xv6-riscv" class="project-card" data-category="academico" tabindex="-1">
-            <div class="project-demo project-demo-kernel" role="img" aria-label="Esquema conceptual de xv6: programas de usuario cruzan la frontera de llamadas al sistema hacia el kernel; el estudio incluye procesos y sistema de archivos.">
-              <span class="demo-kicker">FRONTERA DE EJECUCIÓN</span>
-              <div class="kernel-view"><div class="kernel-user"><span>ESPACIO DE USUARIO</span><strong>programas</strong><small>arquitectura RISC-V</small></div><div class="kernel-gate"><i aria-hidden="true"></i><strong>syscalls</strong><i aria-hidden="true"></i></div><div class="kernel-core"><span>KERNEL</span><strong>xv6</strong><small>procesos · sistema de archivos</small></div></div>
-              <span class="demo-footnote">C · práctica académica</span>
-            </div>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-type">Práctica académica · Sistemas Operativos Avanzados</span>
@@ -1140,11 +1108,6 @@
 
           <!-- F. Simulación Numérica Lotka-Volterra -->
           <article id="lotka-volterra" class="project-card project-card-wide" data-category="colaborativo" tabindex="-1">
-            <div class="project-demo project-demo-lotka" role="img" aria-label="Esquema conceptual del flujo documentado: modelo depredador-presa, integración numérica RK4 y visualización con Dash, Plotly y Manim. No representa datos de una ejecución.">
-              <span class="demo-kicker">MODELO → INTEGRACIÓN → VISUALIZACIÓN</span>
-              <div class="lotka-workflow"><div class="lotka-equations"><span>MODELO DEPREDADOR–PRESA</span><b>presa <i>↔</i> depredador</b><small>evolución temporal · plano de fases</small></div><span class="lotka-arrow" aria-hidden="true">→</span><div class="lotka-method"><span>INTEGRACIÓN</span><strong>RK4</strong><small>error global O(h⁴)</small></div><span class="lotka-arrow" aria-hidden="true">→</span><div class="lotka-outputs"><span>VISUALIZACIÓN</span><strong>Dash / Plotly</strong><strong>Manim</strong><small>gráficos interactivos · animaciones</small></div></div>
-              <span class="demo-footnote">Esquema conceptual, no datos de una ejecución</span>
-            </div>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-type">Proyecto académico colaborativo · Análisis Numérico</span>
