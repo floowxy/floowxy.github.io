@@ -15,21 +15,20 @@ Portafolio personal y técnico de **Diego Alejandro Sotelo Atuncar (`flowxy`)**,
 
 ## Diseño
 
-El portafolio se lee como una hoja de datos. Las reglas de color, tipografía y composición están en
-`design-system/flowxy-datasheet/MASTER.md`.
+Web de producto, con modo claro y oscuro y un solo acento naranja quemado. Las reglas de color,
+tipografía y composición están en `design-system/flowxy-producto/MASTER.md`.
 
 ## Estructura del proyecto
 
 Sitio estático compatible directamente con GitHub Pages (sin backend ni proceso de compilación):
 
-- `index.html`: contenido, metadatos SEO/Open Graph y sprite de íconos SVG.
-- `style.css`: diseño claro con acento azul, responsive (índice lateral en escritorio, desplegable en móvil).
-- `script.js`: índice, enlaces directos que abren sus detalles, resaltado de proyectos desde el pinout,
-  visor de capturas y copia del correo.
+- `index.html`: contenido, metadatos SEO/Open Graph, sprite de íconos SVG y elección de tema antes de pintar.
+- `style.css`: variables de color para ambos temas y diseño responsive.
+- `script.js`: tema, sección actual, enlaces directos, entrada de bloques, demostraciones, visor y copia del correo.
 - `favicon.svg`: ícono vectorial `fx`.
 - `assets/`: capturas reales en WebP; `profile.png` se mantiene como respaldo y para Open Graph.
 
-Al añadir un proyecto, revisa también su pin en la sección Tecnologías (`data-projects`).
+Al añadir un proyecto, enlázalo también en la sección Tecnologías.
 
 ## Origen de la evidencia
 
@@ -37,7 +36,9 @@ Al añadir un proyecto, revisa también su pin en la sección Tecnologías (`dat
   `backend/simulation.py` (repositorio Project-Numerical-Analysis-Lotka-Volterra), con sus parámetros por defecto.
 - Salida de terminal de Estructuras de Datos: extracto de `cargo run` en `PatternMatching` y del programa de
   `SuffixTrees` con el texto `banana` (repositorio advanced-data-structures).
-- Overleaf FISI Toolkit: esquema, a la espera de una captura real de la instancia.
+- Gráfica interactiva de Lotka–Volterra: adaptación en JavaScript del RK4 de `backend/simulation.py`.
+- Animación de la tabla hash: réplica de la lógica de `HashTable/src`.
+- Vista del editor Overleaf en el inicio: ilustración, señalada como tal; no es una captura.
 
 ## Vista local
 
