@@ -114,7 +114,9 @@ code, pre { font-family: var(--mono); font-size: 1em; }
 .lead { margin-top: 16px; font-size: 1.25rem; max-width: 34ch; }
 .hero .actions { margin-top: 24px; }
 .mail-line { margin-top: 12px; }
+.mail-line { display: flex; flex-wrap: wrap; column-gap: 24px; }
 .mail-line a { display: inline-block; padding-block: 8px; }
+.mail-line .to-about { color: var(--muted); }
 
 /* Bloques */
 .block { padding-top: 72px; }
@@ -449,3 +451,12 @@ a:not(.btn):hover { text-underline-offset: 6px; text-decoration-thickness: 2px; 
 /* Deja sitio para la clave en proceso encima de las fichas encadenadas */
 .buckets li:has(.node + .node) { padding-block: 18px 4px; }
 .buckets li:has(.node + .node) .chain { row-gap: 22px; }
+
+/* Portada compacta: el texto y el contacto caben en la primera pantalla de un teléfono */
+@media (max-width: 600px) {
+  .hero { padding-top: 20px; }
+  .seeking { margin-top: 20px; }
+  .lead { margin-top: 12px; font-size: 1.125rem; }
+  .hero .actions { margin-top: 16px; }
+  .mail-line { margin-top: 8px; }
+}
