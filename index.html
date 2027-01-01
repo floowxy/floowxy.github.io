@@ -45,7 +45,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="style.css">
 
   <!-- Structured Data -->
@@ -129,7 +130,7 @@
       <div class="hero-text">
         <div class="who">
           <picture>
-            <source srcset="assets/profile.webp" type="image/webp">
+            <source srcset="assets/profile-small.webp" type="image/webp">
             <img src="profile.png" alt="Retrato de Diego Alejandro Sotelo Atuncar" width="96" height="112" fetchpriority="high" decoding="async">
           </picture>
           <div>
@@ -218,7 +219,7 @@
           <p class="meta">Prácticas del curso · 2026</p>
           <h3>Estructuras de datos</h3>
           <p class="plain-line">Programas que organizan información para encontrarla rápido, aunque haya muchísima.</p>
-          <dl class="points"><div><dt>Problema</dt><dd>Buscar un dato revisando todos, uno por uno, se vuelve lento. El curso consistía en programar formas mejores y entender cuánto cuestan.</dd></div><div><dt>Qué hice yo</dt><dd>Implementé en Rust y C++ búsqueda de texto (fuerza bruta y KMP), una tabla hash, árboles y arreglos de sufijos e HyperLogLog.</dd></div><div><dt>Cómo funciona</dt><dd>La tabla hash usa el resto de dividir la clave entre 10 para elegir una casilla. Si dos claves caen en la misma, quedan en una lista.</dd></div><div><dt>Resultado</dt><dd>Cada programa se ejecuta desde la terminal y muestra su salida en pantalla.</dd></div></dl>
+          <dl class="points"><div><dt>Problema</dt><dd>Buscar un dato revisando todos, uno por uno, se vuelve lento. El curso consistía en programar formas mejores y entender cuánto cuestan.</dd></div><div><dt>Qué hice yo</dt><dd>Implementé en Rust y C++ búsqueda de texto (fuerza bruta y KMP), una tabla hash y árboles y arreglos de sufijos.</dd></div><div><dt>Cómo funciona</dt><dd>La tabla hash usa el resto de dividir la clave entre 10 para elegir una casilla. Si dos claves caen en la misma, quedan en una lista.</dd></div><div><dt>Resultado</dt><dd>Cada programa se ejecuta desde la terminal y muestra su salida en pantalla.</dd></div></dl>
           <p class="stack">Rust · C++</p>
           <div class="actions"><a class="btn" href="https://github.com/floowxy/advanced-data-structures" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-github"></use></svg><span>Código en GitHub<span class="sr-only"> de Estructuras de datos</span></span></a></div>
           <details class="more"><summary>Salida de otros programas<span class="sr-only"> de Estructuras de datos</span></summary><div class="more-body"><pre tabindex="0" role="region" aria-label="Salida de los programas de KMP y arreglo de sufijos"><code>$ cargo run   # PatternMatching (KMP)
