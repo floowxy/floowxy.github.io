@@ -25,6 +25,7 @@ Sitio estático compatible directamente con GitHub Pages (sin backend ni proceso
 - `index.html`: contenido, metadatos SEO/Open Graph, sprite de íconos SVG y elección de tema antes de pintar.
 - `style.css`: variables de color para ambos temas y diseño responsive.
 - `script.js`: tema, sección actual, enlaces directos, entrada de bloques, demostraciones, visor y copia del correo.
+- `demos.js`: las cuatro demostraciones interactivas (portada, recorrido de Overleaf, gráfica y tabla hash).
 - `favicon.svg`: ícono vectorial `fx`.
 - `assets/`: capturas reales en WebP; `profile.png` se mantiene como respaldo y para Open Graph.
 

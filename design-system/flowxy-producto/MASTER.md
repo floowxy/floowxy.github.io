@@ -42,9 +42,11 @@ Contraste mínimo: 4,5:1 en texto y 3:1 en controles, en ambos temas.
 
 ## Movimiento
 
-- Entrada suave de bloques (400 ms), una sola vez, con `IntersectionObserver`.
-- Sin escenas fijadas ni animación ligada al avance del scroll.
-- Contenido visible por defecto; `prefers-reduced-motion` desactiva el movimiento.
+- Entradas de 500 a 700 ms con 24 a 40 px de recorrido y escalonado; títulos con máscara, demos que se abren, listas en cascada.
+- Cuatro demos interactivas. Lo automático se puede pausar y se detiene fuera de pantalla.
+- Cambio de tema con View Transitions desde el botón; sin soporte, cambio directo.
+- Sin partículas, cursor personalizado, pantalla de carga ni scroll alterado o fijado.
+- Contenido visible sin JavaScript. Con `prefers-reduced-motion`, las demos funcionan a mano.
 
 ## Evitar
 
