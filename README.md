@@ -13,15 +13,23 @@ Portafolio personal y técnico de **Diego Alejandro Sotelo Atuncar (`flowxy`)**,
 - RAMar Attendance: `https://floowxy.github.io/#ramar-attendance`
 - SEMCOMP (Liderazgo): `https://floowxy.github.io/#semcomp`
 
+## Diseño
+
+El portafolio se lee como una hoja de datos. Las reglas de color, tipografía y composición están en
+`design-system/flowxy-datasheet/MASTER.md`.
+
 ## Estructura del proyecto
 
 Sitio estático compatible directamente con GitHub Pages (sin backend ni proceso de compilación):
 
-- `index.html`: estructura semántica HTML5, metadatos SEO/Open Graph, sprite de íconos SVG inline y contenido detallado del portafolio.
-- `style.css`: diseño oscuro minimalista con acento ámbar (`#f59e0b`), transiciones discretas, responsive y accesible.
-- `script.js`: navegación móvil accesible, indicador de sección activa, filtro de proyectos, apertura automática de detalles en enlaces directos (`#mypexchange`, `#ramar-attendance`, etc.), visor modal `<dialog>` para capturas técnicas, copia de correo y consulta en vivo a la API pública de GitHub.
+- `index.html`: contenido, metadatos SEO/Open Graph y sprite de íconos SVG.
+- `style.css`: diseño claro con acento azul, responsive (índice lateral en escritorio, desplegable en móvil).
+- `script.js`: índice, enlaces directos que abren sus detalles, resaltado de proyectos desde el pinout,
+  visor de capturas y copia del correo.
 - `favicon.svg`: ícono vectorial `fx`.
-- `assets/`: capturas reales optimizadas en WebP (`profile.webp`, `simulador-cpu-gpu-preview.webp`, `redes-topologia.webp`, `flowxy-translator-preview.webp`); `profile.png` se mantiene como respaldo y para Open Graph.
+- `assets/`: capturas reales en WebP; `profile.png` se mantiene como respaldo y para Open Graph.
+
+Al añadir un proyecto, revisa también su pin en la sección Tecnologías (`data-projects`).
 
 ## Vista local
 
