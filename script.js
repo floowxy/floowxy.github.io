@@ -2,7 +2,6 @@
   'use strict';
 
   const root = document.documentElement;
-  root.classList.add('js');
 
   // 1. Índice (menú en móvil y sección actual)
   const toggle = document.getElementById('nav-toggle');

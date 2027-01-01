@@ -25,7 +25,7 @@ Cada título usa palabras comunes ("Tecnologías", no solo "Pinout").
 
 ## Tipografía
 - **IBM Plex Sans** (400, 500, 600, 700): todo el texto, mínimo 16 px.
-- **JetBrains Mono** (500): solo etiquetas y datos cortos.
+- **JetBrains Mono** (500): solo etiquetas y datos cortos, de 13 a 14 px y sin mayúsculas forzadas.
 
 ## Retícula y forma
 - Escala de espacio: 4, 8, 12, 16, 24, 32, 48, 64.
@@ -34,7 +34,7 @@ Cada título usa palabras comunes ("Tecnologías", no solo "Pinout").
 - Escritorio (1100 px o más): índice lateral fijo. Menor: barra superior con índice desplegable.
 
 ## Orden de la página
-Resumen con 3 destacados y contacto · Proyectos destacados · Tecnologías (pinout) · Experiencia ·
+Resumen con tabla de especificaciones y contacto · Proyectos destacados (uno principal y dos compactos, con composición distinta) · Tecnologías (pinout) · Experiencia ·
 Otros proyectos · Perfil, liderazgo y formación · Contacto.
 
 ## Componente memorable: pinout
@@ -42,10 +42,11 @@ Otros proyectos · Perfil, liderazgo y formación · Contacto.
   ◆ fundamento (en el centro del chip).
 - La evidencia de cada pin está escrita en el propio pin: se entiende sin interactuar.
 - Al activarlo se resaltan los proyectos relacionados y se anuncian con enlaces.
-- Móvil: rejilla de 2 columnas, objetivos de 48 px o más.
+- Móvil: dos columnas de pines unidas a un cuerpo central, para que conserve forma de chip.
 
 ## Reglas
-- Solo datos reales. En proyectos grupales, decir el rol. En lo generado con IA, decirlo.
+- Solo datos y evidencia reales. En proyectos grupales, decir el rol. En lo generado con IA, decirlo.
+- Redacción en positivo, sin disculpas. Negrita: como máximo un dato por bloque.
 - Foco visible, navegación completa con teclado, `prefers-reduced-motion`.
 - Movimiento: solo transiciones de estado de 150 a 200 ms. Sin animaciones al hacer scroll.
 - Móvil (375 × 812): 8 pantallas o menos; detalles en `<details>`.

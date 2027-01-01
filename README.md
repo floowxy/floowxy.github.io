@@ -31,6 +31,14 @@ Sitio estático compatible directamente con GitHub Pages (sin backend ni proceso
 
 Al añadir un proyecto, revisa también su pin en la sección Tecnologías (`data-projects`).
 
+## Origen de la evidencia
+
+- `assets/lotka-volterra-rk4.webp`: dibujada con Matplotlib a partir de `simulate_lotka_volterra()` de
+  `backend/simulation.py` (repositorio Project-Numerical-Analysis-Lotka-Volterra), con sus parámetros por defecto.
+- Salida de terminal de Estructuras de Datos: extracto de `cargo run` en `PatternMatching` y del programa de
+  `SuffixTrees` con el texto `banana` (repositorio advanced-data-structures).
+- Overleaf FISI Toolkit: esquema, a la espera de una captura real de la instancia.
+
 ## Vista local
 
 ```bash
