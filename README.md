@@ -13,15 +13,33 @@ Portafolio personal y técnico de **Diego Alejandro Sotelo Atuncar (`flowxy`)**,
 - RAMar Attendance: `https://floowxy.github.io/#ramar-attendance`
 - SEMCOMP (Liderazgo): `https://floowxy.github.io/#semcomp`
 
+## Diseño
+
+Web de producto, con modo claro y oscuro y un solo acento naranja quemado. Las reglas de color,
+tipografía y composición están en `design-system/flowxy-producto/MASTER.md`.
+
 ## Estructura del proyecto
 
 Sitio estático compatible directamente con GitHub Pages (sin backend ni proceso de compilación):
 
-- `index.html`: estructura semántica HTML5, metadatos SEO/Open Graph, sprite de íconos SVG inline y contenido detallado del portafolio.
-- `style.css`: diseño oscuro minimalista con acento ámbar (`#f59e0b`), transiciones discretas, responsive y accesible.
-- `script.js`: navegación móvil accesible, indicador de sección activa, filtro de proyectos, apertura automática de detalles en enlaces directos (`#mypexchange`, `#ramar-attendance`, etc.), visor modal `<dialog>` para capturas técnicas, copia de correo y consulta en vivo a la API pública de GitHub.
+- `index.html`: contenido, metadatos SEO/Open Graph, sprite de íconos SVG y elección de tema antes de pintar.
+- `style.css`: variables de color para ambos temas y diseño responsive.
+- `script.js`: tema, sección actual, enlaces directos, entrada de bloques, demostraciones, visor y copia del correo.
+- `demos.js`: las cuatro demostraciones interactivas (portada, recorrido de Overleaf, gráfica y tabla hash).
 - `favicon.svg`: ícono vectorial `fx`.
-- `assets/`: capturas reales optimizadas en WebP (`profile.webp`, `simulador-cpu-gpu-preview.webp`, `redes-topologia.webp`, `flowxy-translator-preview.webp`); `profile.png` se mantiene como respaldo y para Open Graph.
+- `assets/`: capturas reales en WebP; `profile.png` se mantiene como respaldo y para Open Graph.
+
+Al añadir un proyecto, enlázalo también en la sección Tecnologías.
+
+## Origen de la evidencia
+
+- `assets/lotka-volterra-rk4.webp`: dibujada con Matplotlib a partir de `simulate_lotka_volterra()` de
+  `backend/simulation.py` (repositorio Project-Numerical-Analysis-Lotka-Volterra), con sus parámetros por defecto.
+- Salida de terminal de Estructuras de Datos: extracto de `cargo run` en `PatternMatching` y del programa de
+  `SuffixTrees` con el texto `banana` (repositorio advanced-data-structures).
+- Gráfica interactiva de Lotka–Volterra: adaptación en JavaScript del RK4 de `backend/simulation.py`.
+- Animación de la tabla hash: réplica de la lógica de `HashTable/src`.
+- Vista del editor Overleaf en el inicio: ilustración, señalada como tal; no es una captura.
 
 ## Vista local
 

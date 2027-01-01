@@ -1,305 +1,204 @@
 (() => {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const $ = (id) => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // 1. Mobile navigation toggle (accessible keyboard & outside click handling)
-  const navToggle = document.getElementById('nav-toggle');
-  const navMenu = document.getElementById('nav-menu');
+  // Cada función es independiente: si una falla, las demás siguen.
+  const run = (fn) => { try { fn(); } catch (error) { console.error(error); } };
 
-  if (navToggle && navMenu) {
-    const closeMenu = () => {
-      navMenu.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
+  // 1. Tema claro / oscuro
+  run(() => {
+    const button = $('theme-toggle');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const stored = () => { try { return localStorage.getItem('tema'); } catch { return null; } };
+    const apply = (theme) => {
+      root.setAttribute('data-theme', theme);
+      meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+      button.title = theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
     };
-
-    navToggle.addEventListener('click', () => {
-      const isOpen = navMenu.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
+    apply(root.getAttribute('data-theme') || (system.matches ? 'dark' : 'light'));
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('tema', next); } catch { /* sin almacenamiento: vale para esta visita */ }
+      if (!document.startViewTransition || reduced.matches) { apply(next); return; }
+      const b = button.getBoundingClientRect();
+      const x = b.left + b.width / 2, y = b.top + b.height / 2;
+      root.style.setProperty('--vx', `${x}px`);
+      root.style.setProperty('--vy', `${y}px`);
+      root.style.setProperty('--vr', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+      document.startViewTransition(() => apply(next));
     });
+    system.addEventListener('change', (e) => { if (!stored()) apply(e.matches ? 'dark' : 'light'); });
+    addEventListener('storage', (e) => { if (e.key === 'tema' && e.newValue) apply(e.newValue); });
+  });
 
-    navMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && navMenu.classList.contains('is-open')) {
-        closeMenu();
-        navToggle.focus();
+  // 2. Sección actual en la cabecera, con un indicador que se desliza
+  run(() => {
+    const list = document.querySelector('.top nav ul');
+    const links = [...list.querySelectorAll('a')];
+    const ink = document.createElement('li');
+    ink.className = 'nav-ink';
+    ink.setAttribute('aria-hidden', 'true');
+    list.append(ink);
+    const marks = [
+      [$('proyectos'), 0], [$('experiencia'), 1], [$('otros-proyectos'), 0],
+      [$('conocimientos'), null], [$('perfil'), 2], [$('contacto'), 3]
+    ];
+    let queued = false;
+    const spy = () => {
+      queued = false;
+      let active = null;
+      marks.forEach(([el, i]) => { if (el.getBoundingClientRect().top < innerHeight * 0.4) active = i; });
+      if (innerHeight + scrollY >= root.scrollHeight - 2) active = 3;
+      links.forEach((a, i) => (i === active ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+      const link = links[active];
+      ink.style.opacity = link ? '1' : '0';
+      if (link) {
+        const a = link.getBoundingClientRect(), b = list.getBoundingClientRect();
+        ink.style.width = `${a.width - 16}px`;
+        ink.style.transform = `translate(${a.left - b.left + 8}px, ${a.bottom - b.top - 5}px)`;
       }
-    });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(spy); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    document.fonts?.ready.then(queue);
+    spy();
+  });
 
-    document.addEventListener('click', (event) => {
-      if (
-        navMenu.classList.contains('is-open') &&
-        !navMenu.contains(event.target) &&
-        !navToggle.contains(event.target)
-      ) {
-        closeMenu();
-      }
-    });
-  }
+  // 3. Enlaces directos: #mypexchange, #ramar-attendance, etc. abren su desplegable
+  run(() => {
+    const open = () => {
+      const target = $(decodeURIComponent(location.hash.slice(1)));
+      if (!target || !target.matches('.job, .other')) return;
+      const details = target.querySelector('details');
+      if (details) details.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+    };
+    addEventListener('hashchange', open);
+    open();
+  });
 
-  // 2. Active section indicator in navigation
-  const navLinks = Array.from(document.querySelectorAll('.nav-list a[href^="#"]'));
-  const sectionMap = navLinks
-    .map((link) => {
-      const id = link.getAttribute('href')?.slice(1);
-      const section = id ? document.getElementById(id) : null;
-      return section ? { link, section } : null;
-    })
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && sectionMap.length > 0) {
-    const setActive = (activeId) => {
-      sectionMap.forEach(({ link, section }) => {
-        if (section.id === activeId) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
+  // 4. Entradas al bajar, una sola vez. Se decide con la posición, así que un salto rápido no deja nada oculto.
+  run(() => {
+    if (reduced.matches) return;
+    const plan = [
+      ['.block-head h2', 'rv-mask'], ['.block-head p', ''], ['.feature', ''], ['.demo-box, .other .shot', 'rv-open'],
+      ['.points > div', ''], ['.job', ''], ['.other', ''], ['.tech-row', ''], ['.tech h3', 'rv-mask'],
+      ['.fundamentals', ''], ['.about > *', ''], ['.contact', '']
+    ];
+    let pending = [];
+    plan.forEach(([selector, kind]) => document.querySelectorAll(selector).forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('rv-wait');
+      if (kind) el.classList.add(kind);
+      pending.push(el);
+    }));
+    const show = (el, delay) => {
+      el.style.setProperty('--d', `${delay}ms`);
+      el.classList.add('rv-in');
+      el.classList.remove('rv-wait');
+      setTimeout(() => el.classList.remove('rv-in', 'rv-mask', 'rv-open'), 800 + delay);
+    };
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const end = innerHeight + scrollY >= root.scrollHeight - 2;
+      let order = 0;
+      pending = pending.filter((el) => {
+        const { top, bottom } = el.getBoundingClientRect();
+        if (!end && top > innerHeight * 0.9) return true;
+        show(el, bottom < 0 ? 0 : Math.min(order++ * 90, 540));
+        return false;
       });
     };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-22% 0px -62% 0px', threshold: [0.08, 0.35] }
-    );
-
-    sectionMap.forEach(({ section }) => observer.observe(section));
-  }
-
-  // 3. Project category filter
-  const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
-  const projectCards = Array.from(document.querySelectorAll('.projects-grid .project-card[data-category]'));
-
-  const applyFilter = (category) => {
-    filterButtons.forEach((btn) => {
-      const active = btn.dataset.filter === category;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
+    const queue = () => { if (!queued && pending.length) { queued = true; requestAnimationFrame(check); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    addEventListener('beforeprint', () => { pending.forEach((el) => el.classList.remove('rv-wait')); pending = []; });
+    document.addEventListener('focusin', (e) => {
+      pending = pending.filter((el) => { if (!el.contains(e.target)) return true; show(el, 0); return false; });
     });
+    check();
+  });
 
-    projectCards.forEach((card) => {
-      const match = category === 'all' || card.dataset.category === category;
-      card.hidden = !match;
+  // 5. Tecnologías: al elegir una, se resaltan los proyectos donde la usé
+  run(() => {
+    const box = document.createElement('div');
+    box.className = 'trace';
+    box.hidden = true;
+    box.innerHTML = '<p role="status"></p><ul></ul><button type="button" class="btn">Quitar</button>';
+    document.body.append(box);
+    const message = box.querySelector('p'), list = box.querySelector('ul'), clear = box.querySelector('button');
+    let selected = null;
+    const select = (pick) => {
+      selected = pick;
+      document.querySelectorAll('.tech-pick').forEach((b) => b.setAttribute('aria-pressed', String(b === pick)));
+      document.querySelectorAll('.is-traced').forEach((el) => { el.classList.remove('is-traced'); delete el.dataset.trace; });
+      list.replaceChildren();
+      box.hidden = !pick;
+      root.classList.toggle('has-trace', Boolean(pick));
+      if (!pick) return;
+      const links = [...pick.closest('.tech-row').querySelectorAll('a')];
+      links.forEach((link) => {
+        const target = $(link.hash.slice(1));
+        target.classList.add('is-traced');
+        target.dataset.trace = `Aquí usé ${pick.dataset.name}`;
+        const li = document.createElement('li');
+        li.append(link.cloneNode(true));
+        list.append(li);
+      });
+      message.textContent = links.length
+        ? `${pick.dataset.name}: ${links.length === 1 ? '1 proyecto resaltado' : `${links.length} proyectos resaltados`}.`
+        : `${pick.dataset.name}: lo vi en los cursos de la carrera; no hay un proyecto en esta página.`;
+    };
+    document.querySelectorAll('.tech-name').forEach((name) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'tech-pick';
+      button.dataset.name = name.firstChild.textContent.trim();
+      button.setAttribute('aria-pressed', 'false');
+      button.append(...name.childNodes);
+      name.append(button);
+      button.addEventListener('click', () => select(selected === button ? null : button));
     });
-  };
+    const drop = () => { const back = selected; select(null); back?.focus({ preventScroll: true }); };
+    clear.addEventListener('click', drop);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && selected && !document.querySelector('dialog[open]')) drop(); });
+  });
 
-  if (filterButtons.length > 0 && projectCards.length > 0) {
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyFilter(btn.dataset.filter || 'all');
+  // 8. Visor de capturas
+  run(() => {
+    const box = $('media-lightbox'), img = $('lightbox-img'), caption = $('lightbox-caption');
+    document.querySelectorAll('.zoom').forEach((button) => {
+      button.addEventListener('click', () => {
+        img.src = button.dataset.lightboxSrc;
+        img.alt = button.dataset.lightboxAlt;
+        caption.textContent = button.dataset.lightboxCaption;
+        box.showModal();
       });
     });
-  }
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  });
 
-  // 4. Deep-link hash support (#mypexchange, #ramar-attendance, #semcomp, projects)
-  const openHashTarget = () => {
-    const rawHash = window.location.hash;
-    if (!rawHash || rawHash.length < 2) return;
-
-    const targetId = decodeURIComponent(rawHash.slice(1));
-    const target = document.getElementById(targetId);
-    if (!target) return;
-
-    // Ensure filtered project cards are visible when linked directly
-    if (target.hidden) {
-      applyFilter('all');
-    }
-
-    // Auto-expand disclosure details inside the linked card so CV reviewers see full context
-    const disclosure = target.querySelector('details.detail-disclosure');
-    if (disclosure) {
-      disclosure.open = true;
-    }
-
-    // Make sure reveal animations never hide a deep-linked section
-    const parentSection = target.closest('[data-reveal]');
-    if (parentSection) {
-      parentSection.classList.add('is-visible');
-    }
-  };
-
-  openHashTarget();
-  window.addEventListener('hashchange', openHashTarget);
-
-  // 5. Subtle scroll-reveal for sections (progressive enhancement)
-  const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
-  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealNodes.length > 0) {
-    document.documentElement.classList.add('js-reveal');
-
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px 80px 0px', threshold: 0 }
-    );
-
-    revealNodes.forEach((node) => {
-      const rect = node.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
-        node.classList.add('is-visible');
-      } else {
-        revealObserver.observe(node);
-      }
-    });
-  }
-
-  // 6. Native <dialog> lightbox for inspecting real technical screenshots
-  const lightbox = document.getElementById('media-lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const mediaTriggers = Array.from(document.querySelectorAll('.media-trigger[data-lightbox-src]'));
-
-  if (lightbox && lightboxImg && lightboxCaption && typeof lightbox.showModal === 'function') {
-    mediaTriggers.forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        lightboxImg.src = trigger.dataset.lightboxSrc || '';
-        lightboxImg.alt = trigger.dataset.lightboxAlt || '';
-        lightboxCaption.textContent = trigger.dataset.lightboxCaption || '';
-        lightbox.showModal();
-      });
-    });
-
-    // Backdrop click fallback for browsers without native closedby="any"
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) {
-        lightbox.close();
-      }
-    });
-  }
-
-  // 7. Copy email helper with live-region feedback
-  const copyBtn = document.getElementById('copy-email');
-  const copyFeedback = document.getElementById('copy-feedback');
-
-  if (copyBtn && copyFeedback) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || 'diego.sotelo@unmsm.edu.pe';
+  // 9. Copiar correo
+  run(() => {
+    const button = $('copy-email'), feedback = $('copy-feedback');
+    button.hidden = false;
+    button.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(email);
-        copyFeedback.textContent = 'Correo copiado al portapapeles.';
-        copyBtn.textContent = 'Copiado';
-        window.setTimeout(() => {
-          copyBtn.textContent = 'Copiar';
-          copyFeedback.textContent = '';
-        }, 2500);
+        await navigator.clipboard.writeText(button.dataset.email);
+        feedback.textContent = 'Correo copiado al portapapeles.';
       } catch {
-        copyFeedback.textContent = `Correo: ${email}`;
+        feedback.textContent = `No se pudo copiar. Correo: ${button.dataset.email}`;
       }
     });
-  }
+  });
 
-  // 8. Real GitHub public statistics (cached in sessionStorage to avoid rate limits)
-  const reposEl = document.getElementById('gh-repos');
-  const ownReposEl = document.getElementById('gh-own-repos');
-  const activityEl = document.getElementById('gh-activity');
-  const sourceEl = document.getElementById('gh-source');
-
-  const CACHE_KEY = 'flowxy_gh_stats_v2';
-  const CACHE_TTL_MS = 30 * 60 * 1000;
-
-  const renderGithubStats = (data) => {
-    if (reposEl) reposEl.textContent = String(data.publicRepos);
-    if (ownReposEl) ownReposEl.textContent = String(data.ownRepos);
-    if (activityEl) activityEl.textContent = data.activitySummary;
-    if (sourceEl) {
-      sourceEl.textContent = `Fuente: API pública de GitHub (actualizado ${data.fetchedAt}).`;
-    }
-  };
-
-  const loadGithubStats = async () => {
-    if (!reposEl || !ownReposEl || !activityEl || !sourceEl) return;
-
-    try {
-      const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-      if (cachedRaw) {
-        const cached = JSON.parse(cachedRaw);
-        if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
-          renderGithubStats(cached.payload);
-          return;
-        }
-      }
-    } catch {
-      // Ignore storage errors
-    }
-
-    try {
-      const headers = { Accept: 'application/vnd.github+json' };
-      const [userRes, reposRes, eventsRes] = await Promise.all([
-        fetch('https://api.github.com/users/floowxy', { headers }),
-        fetch('https://api.github.com/users/floowxy/repos?per_page=100&type=owner', { headers }),
-        fetch('https://api.github.com/users/floowxy/events/public?per_page=30', { headers }),
-      ]);
-
-      if (!userRes.ok || !reposRes.ok) {
-        throw new Error('GitHub API unavailable');
-      }
-
-      const user = await userRes.json();
-      const repos = await reposRes.json();
-      const events = eventsRes.ok ? await eventsRes.json() : [];
-
-      const ownRepos = Array.isArray(repos) ? repos.filter((r) => !r.fork).length : 0;
-      const totalStars = Array.isArray(repos)
-        ? repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
-        : 0;
-      const recentPRs = Array.isArray(events)
-        ? events.filter((ev) => ev.type === 'PullRequestEvent').length
-        : 0;
-      const recentEvents = Array.isArray(events) ? events.length : 0;
-
-      const summaryParts = [];
-      if (totalStars > 0) summaryParts.push(`${totalStars} estrellas`);
-      if (recentPRs > 0) summaryParts.push(`${recentPRs} PRs recientes`);
-      if (recentEvents > 0) summaryParts.push(`${recentEvents} eventos públicos recientes`);
-      const activitySummary = summaryParts.join(' · ') || 'Perfil público activo';
-
-      const fetchedAt = new Date().toLocaleDateString('es-PE', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-      });
-
-      const payload = {
-        publicRepos: user.public_repos ?? 0,
-        ownRepos,
-        activitySummary,
-        fetchedAt,
-      };
-
-      try {
-        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), payload }));
-      } catch {
-        // Ignore storage errors
-      }
-
-      renderGithubStats(payload);
-    } catch {
-      if (activityEl) activityEl.textContent = 'Ver actividad en github.com/floowxy';
-      sourceEl.textContent =
-        'No se pudo consultar la API pública de GitHub en este momento. Revisa el perfil directamente en github.com/floowxy.';
-    }
-  };
-
-  loadGithubStats();
-
-  // 9. Footer year
-  const yearEl = document.getElementById('current-year');
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  $('current-year').textContent = String(new Date().getFullYear());
 })();
